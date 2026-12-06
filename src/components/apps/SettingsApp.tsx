@@ -312,6 +312,12 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
             <UniSysDzLogo size={42} showText showSlogan showCredit lang={lang} />
             <div className="divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
               <div className="py-2.5 flex justify-between">
+                <span className="text-slate-500">Release</span>
+                <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                  v1.1.0 LTS (El-Djazair)
+                </span>
+              </div>
+              <div className="py-2.5 flex justify-between">
                 <span className="text-slate-500">Developed by</span>
                 <span className="font-semibold">Slimani Salim</span>
               </div>

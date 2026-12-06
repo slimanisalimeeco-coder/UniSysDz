@@ -439,7 +439,7 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
         </section>
 
         <footer className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <span>UniSysDz — Independent Algerian Operating System</span>
+          <span>UniSysDz v1.1.0 LTS — Independent Algerian Operating System</span>
           <span className="font-medium text-slate-700 dark:text-slate-200">
             Developed by Slimani Salim
           </span>

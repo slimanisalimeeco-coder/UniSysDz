@@ -13,7 +13,7 @@ export const WALLPAPERS = {
   dark: '/src/assets/images/rustlinux_wallpaper_dark_1796572316105.jpg',
   light: '/src/assets/images/rustlinux_wallpaper_light_1796572317104.jpg',
   usbHardware: '/src/assets/images/rustlinux_usb_hardware_1796572317153.jpg',
-  emblem: '/src/assets/images/unisysdz_logo_emblem_1796573923916.jpg',
+  emblem: '/src/assets/images/unisysdz_brand_emblem_1796574367679.jpg',
   showcase: '/src/assets/images/unisysdz_os_showcase_1796573925698.jpg',
 };
 
@@ -35,9 +35,9 @@ export const INITIAL_VFS: VfsNode[] = [
     parentId: 'docs',
     sizeBytes: 642,
     modifiedAt: '2026-12-06 08:02',
-    content: `UniSysDz 1.0 LTS — Independent Algerian Operating System
+    content: `UniSysDz 1.1.0 LTS — Independent Algerian Operating System
 =========================================================
-Developed by Slimani Salim
+Developed by Slimani Salim · Release v1.1.0 (El-Djazair)
 
 UniSysDz is an original, self-contained operating system built from scratch around an upstream Linux 6.12 LTS kernel and a pure Rust userland — with no parent distribution.
 
@@ -54,13 +54,31 @@ Core Native Rust Stack Running:
 `,
   },
   {
+    id: 'release-notes-doc',
+    name: 'Release_Notes_v1.1.0.md',
+    type: 'file',
+    parentId: 'docs',
+    sizeBytes: 512,
+    modifiedAt: '2026-12-06 08:22',
+    content: `# UniSysDz v1.1.0 LTS — Release Notes
+Release Date: 2026-12-06 · Codename: El-Djazair
+Developed by: Slimani Salim
+
+Highlights:
+- Official English README.md and Algerian OS Emblem / Showcase artwork
+- Unified 12 built-in native applications & hardware driver matrix
+- Pure Rust PID 1 (unisysdz-init), Smithay Wayland compositor, and dzpkg
+- Bootable hybrid UEFI + Legacy BIOS Live USB ISO (unisysdz-1.1.0-amd64-hybrid.iso)
+`,
+  },
+  {
     id: 'manual-pdf',
     name: 'UniSysDz_User_Guide.pdf',
     type: 'file',
     parentId: 'docs',
     sizeBytes: 1420800,
     modifiedAt: '2026-12-06 08:04',
-    content: `UniSysDz 1.0 LTS — Independent Operating System Manual
+    content: `UniSysDz 1.1.0 LTS — Independent Operating System Manual
 1. Zero Parent Distribution: Built from Upstream Linux 6.12 LTS + Pure Rust Userland
 2. Booting from Live USB (UEFI Secure Boot & Legacy BIOS)
 3. Activating LUKS2 Encrypted Persistence (/mnt/usb-persist)
@@ -110,13 +128,13 @@ Core Native Rust Stack Running:
   },
   {
     id: 'pic-emblem',
-    name: 'UniSysDz_Emblem_Logo.jpg',
+    name: 'UniSysDz_Brand_Logo.jpg',
     type: 'file',
     parentId: 'pictures',
     imageSrc: WALLPAPERS.emblem,
     sizeBytes: 980400,
-    modifiedAt: '2026-12-06 08:18',
-    content: '[JPEG Image · UniSysDz Official Algerian OS Emblem · Developed by Slimani Salim]',
+    modifiedAt: '2026-12-06 08:26',
+    content: '[JPEG Image · UniSysDz Hexagonal Kernel Emblem · Developed by Slimani Salim]',
     readonly: true,
   },
   {
@@ -143,12 +161,12 @@ Core Native Rust Stack Running:
   },
   {
     id: 'iso-file',
-    name: 'unisysdz-1.0-amd64-hybrid.iso',
+    name: 'unisysdz-1.1.0-amd64-hybrid.iso',
     type: 'file',
     parentId: 'downloads',
-    sizeBytes: 1680000000,
-    modifiedAt: '2026-12-06 07:45',
-    content: '[Binary ISO 9660 Hybrid Image — 1.56 GiB — SHA256 verified]',
+    sizeBytes: 1712000000,
+    modifiedAt: '2026-12-06 08:22',
+    content: '[Binary ISO 9660 Hybrid Image — Release v1.1.0 LTS — 1.59 GiB — SHA256 verified]',
     readonly: true,
   },
   {
@@ -608,8 +626,8 @@ export const BUILD_PHASES: BuildPhase[] = [
     summaryEn: 'Compile pure upstream Linux 6.12 LTS kernel and unisysdz-init (PID 1) without any parent distribution.',
     summaryAr: 'بناء نواة Linux 6.12 LTS الأصلية مع مشرف الإقلاع unisysdz-init بلغة Rust دون التبعية لأي توزيعة.',
     command: 'sudo ./live-usb/build-iso.sh --arch amd64 --kernel 6.12-lts',
-    expectedResultEn: 'Produces independent rootfs, initramfs, and unisysdz-1.0-amd64-hybrid.iso (~1.56 GiB).',
-    expectedResultAr: 'إنتاج نظام ملفات مستقل وملف ISO هجين بحجم ~1.56 جيجابايت جاهز للإقلاع.',
+    expectedResultEn: 'Produces independent rootfs, initramfs, and unisysdz-1.1.0-amd64-hybrid.iso (~1.59 GiB).',
+    expectedResultAr: 'إنتاج نظام ملفات مستقل وملف ISO هجين بحجم ~1.59 جيجابايت جاهز للإقلاع.',
   },
   {
     phase: 2,
@@ -697,7 +715,7 @@ export const BUILD_PHASES: BuildPhase[] = [
     titleAr: 'الاختبار الشامل في QEMU وإصدار ISO النهائي',
     summaryEn: 'Boot hybrid ISO in QEMU UEFI & BIOS modes, verify checksums, and publish USB flashing guide.',
     summaryAr: 'اختبار الإقلاع عبر QEMU بوضعي UEFI وLegacy BIOS وتوليد بصمة SHA256.',
-    command: './scripts/test-qemu.sh ./build/unisysdz-1.0-amd64-hybrid.iso',
+    command: './scripts/test-qemu.sh ./build/unisysdz-1.1.0-amd64-hybrid.iso',
     expectedResultEn: 'ISO boots cleanly to desktop in QEMU with functional USB persistence.',
     expectedResultAr: 'إقلاع كامل لسطح المكتب في QEMU مع التحقق من حفظ البيانات.',
   },

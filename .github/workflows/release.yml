@@ -1,0 +1,44 @@
+name: Release UniSysDz
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies & verify build
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Package release bundle & checksum
+        run: |
+          mkdir -p release-artifacts
+          tar -czf release-artifacts/unisysdz-${{ github.ref_name }}-web.tar.gz \
+            dist README.md CHANGELOG.md RELEASE_NOTES.md package.json
+          (cd release-artifacts && sha256sum unisysdz-${{ github.ref_name }}-web.tar.gz > unisysdz-${{ github.ref_name }}-web.tar.gz.sha256)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: UniSysDz ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            release-artifacts/unisysdz-${{ github.ref_name }}-web.tar.gz
+            release-artifacts/unisysdz-${{ github.ref_name }}-web.tar.gz.sha256
+          generate_release_notes: true
