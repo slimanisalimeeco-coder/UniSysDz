@@ -507,7 +507,7 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
   if (sessionState === 'shutdown') {
     return (
       <div className="relative w-full h-[calc(100vh-57px)] min-h-[640px] bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 text-center space-y-5">
-        <UniSysDzLogo size={48} showText showSlogan lang={lang} />
+        <UniSysDzLogo size={52} showText showSlogan showCredit lang={lang} />
         <div className="space-y-1.5">
           <h2 className="text-xl font-semibold">
             {lang === 'ar' ? 'تم إيقاف تشغيل UniSysDz بأمان' : 'UniSysDz Live Session Safely Powered Off'}
@@ -730,7 +730,7 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
           className="absolute bottom-14 left-1/2 -translate-x-1/2 z-50 w-[520px] max-w-[calc(100vw-24px)] rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4 text-slate-900 dark:text-slate-100"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-            <UniSysDzLogo size={32} showText showSlogan lang={lang} />
+            <UniSysDzLogo size={36} showText showSlogan showCredit lang={lang} />
           </div>
 
           <div className="relative">
@@ -968,7 +968,7 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
           onClick={(e) => e.stopPropagation()}
           className="absolute inset-0 z-[100] bg-slate-950/85 backdrop-blur-xl flex flex-col items-center justify-center text-white space-y-6"
         >
-          <UniSysDzLogo size={52} showText showSlogan lang={lang} />
+          <UniSysDzLogo size={56} showText showSlogan showCredit lang={lang} />
           <div className="text-center space-y-1">
             <div className="text-6xl font-semibold tracking-tight tabular-nums">{timeFormatted}</div>
             <div className="text-sm text-slate-300">{dateFormatted}</div>

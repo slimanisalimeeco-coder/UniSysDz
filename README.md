@@ -1,0 +1,104 @@
+<div align="center">
+  <img src="src/assets/images/unisysdz_logo_emblem_1796573923916.jpg" alt="UniSysDz Official Algerian Operating System Emblem" width="120" />
+
+  <h1>UniSysDz</h1>
+  <p><strong>Independent Algerian Operating System — Built from Scratch with Rust &amp; Upstream Linux</strong></p>
+  <p><em>"Sovereign Engineering · Zero Parent Distribution · Live USB Ready"</em></p>
+  <p><strong>Developed by Slimani Salim</strong></p>
+</div>
+
+<p align="center">
+  <img src="src/assets/images/unisysdz_os_showcase_1796573925698.jpg" alt="UniSysDz Running on Laptop with Live USB Boot Drive" width="100%" />
+</p>
+
+---
+
+## Overview
+
+**UniSysDz** is an original, independent operating system built from the ground up with no parent distribution (no Debian, Ubuntu, Arch, KDE, or `systemd` dependencies). It pairs an upstream **Linux 6.12 LTS** kernel directly with a pure **Rust** userland — including a native PID 1 init supervisor, a Smithay-based Wayland display compositor, a custom desktop shell, and an Ed25519-verified package manager.
+
+UniSysDz boots directly from a **Live USB** flash drive without modifying internal host disks, while optionally preserving user files, Wi-Fi profiles, and installed applications inside an encrypted **LUKS2** persistence partition.
+
+---
+
+## Key Architectural Stack
+
+| Layer | Component | Implementation |
+| --- | --- | --- |
+| **Lineage** | Sovereign Original OS | Built from scratch · Zero parent distribution |
+| **Kernel** | Upstream Linux 6.12 LTS | Compiled directly with `unisysdz-lts.conf` (`zram`, `overlayfs`, `nftables`) |
+| **PID 1 Init** | `unisysdz-init` | Pure Rust init & service supervisor |
+| **Compositor** | `unisysdz-compositor` | Native Rust Wayland compositor powered by Smithay |
+| **Desktop Shell** | `unisysdz-shell` | Custom Rust taskbar/dock, app launcher, Snap Layouts, & Virtual Desktops |
+| **Package Manager** | `dzpkg` | Native `.dzpkg` zstd archives with Ed25519 signatures + sandboxed Flatpak |
+| **Audio & Network** | PipeWire + `unisysdz-netd` | Low-latency PipeWire audio & asynchronous D-Bus networking |
+| **Storage Security** | `unisysdz-persistd` | AES-256-XTS LUKS2 encrypted USB persistence · Internal disks protected |
+
+---
+
+## Built-in Essential Applications & Drivers
+
+- **Files (`rustfm`)**: Multi-tab native file manager with Recycle Bin, file previews, and USB mount management.
+- **Web Browser (`UniSysDz Web`)**: Multi-tab browser preloaded with important OS, kernel, Rust, Flathub, and compatibility references.
+- **Hardware & Driver Manager**: Automatic `udev` / `lspci` detection for Intel (`i915`/`xe`), AMD (`amdgpu`/RADV), optional NVIDIA (`nvidia-drm`), Wi-Fi 6E (`iwlwifi`/`rtw89`), PipeWire audio, NTFS/exFAT USB storage, and CUPS/SANE printers.
+- **Software Center (`dzpkg` + Flatpak)**: Searchable catalog with explicit sandbox permission audits before installation.
+- **Terminal (`unisysdz-term`)**: Interactive shell supporting `unisysfetch`, `dzctl`, `dzpkg`, `lsmod`, `lspci`, `lsblk`, and `cargo`.
+- **System Monitor & Task Manager**: Live CPU and RAM telemetry optimized for 4 GB and 8 GB+ machines (~420 MB idle footprint).
+- **Media, PDF & Archive Utilities**: Image Viewer with desktop screenshot capture, PDF/Markdown reader, `.tar.zst` archive compressor, Text Editor, and Calculator.
+- **Optional Compatibility Bridge**: Isolated Wine, Bottles, and KVM/QEMU support for legacy external binaries when needed.
+
+---
+
+## Repository Structure
+
+```text
+unisysdz/
+├── init/                  # Pure Rust PID 1 init supervisor (unisysdz-init)
+├── compositor/            # Native Rust Smithay Wayland compositor
+├── boot/grub/             # UEFI & Legacy BIOS GRUB boot entries
+├── kernel-config/         # Upstream Linux 6.12 LTS sysctl & module config
+├── shell/                 # Native desktop shell, dock & launcher
+├── window-manager/        # Snap Layout geometry engine
+├── file-manager/          # Multi-tab GTK4/Rust file manager
+├── settings/              # Display, Network, Sound, Security & Storage UI
+├── services/              # Rust D-Bus system daemons (unisysdz-netd)
+├── security/              # LUKS2 USB persistence & nftables hardening
+├── package-manager/       # dzpkg signed zstd package manager
+├── live-usb/              # Standalone SquashFS + grub-mkrescue ISO builder
+├── scripts/               # QEMU UEFI verification & audit scripts
+└── Cargo.toml             # Unified Rust Cargo workspace
+```
+
+---
+
+## Building & Testing in QEMU
+
+```bash
+# 1. Verify the Rust workspace
+cargo test --workspace
+
+# 2. Build the standalone hybrid UEFI + Legacy BIOS Live USB ISO
+sudo ./live-usb/build-iso.sh --arch amd64 --kernel 6.12-lts
+
+# 3. Boot and verify Live USB persistence in QEMU
+./scripts/test-qemu.sh ./build/unisysdz-1.0-amd64-hybrid.iso
+```
+
+---
+
+## Flashing to a USB Drive
+
+- **Windows (Rufus / Balena Etcher)**: Select `unisysdz-1.0-amd64-hybrid.iso`, set partition scheme to **GPT (UEFI)** or **MBR**, allocate persistent partition space if desired, and flash to a 16 GB+ USB 3.0 drive.
+- **Linux (`dd`)**:
+  ```bash
+  sha256sum -c build/unisysdz-1.0-amd64-hybrid.iso.sha256
+  sudo dd if=build/unisysdz-1.0-amd64-hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync
+  ```
+
+---
+
+## Author & Credits
+
+- **Operating System**: UniSysDz — Independent Algerian Operating System
+- **Developed by**: **Slimani Salim**
+- **License**: GPL-3.0-or-later

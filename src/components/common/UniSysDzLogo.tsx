@@ -5,6 +5,7 @@ interface UniSysDzLogoProps {
   size?: number;
   showText?: boolean;
   showSlogan?: boolean;
+  showCredit?: boolean;
   lang?: Language;
   className?: string;
 }
@@ -13,6 +14,7 @@ export const UniSysDzLogo: React.FC<UniSysDzLogoProps> = ({
   size = 28,
   showText = false,
   showSlogan = false,
+  showCredit = false,
   lang = 'en',
   className = '',
 }) => {
@@ -59,7 +61,7 @@ export const UniSysDzLogo: React.FC<UniSysDzLogoProps> = ({
         />
       </svg>
 
-      {(showText || showSlogan) && (
+      {(showText || showSlogan || showCredit) && (
         <div className="min-w-0">
           {showText && (
             <div className="text-base font-bold tracking-tight leading-tight">UniSysDz</div>
@@ -69,6 +71,11 @@ export const UniSysDzLogo: React.FC<UniSysDzLogoProps> = ({
               {lang === 'ar'
                 ? 'نظام تشغيل جزائري أصلي ومستقل · نواة Linux و Rust'
                 : 'Independent Algerian Operating System · Native Rust & Linux Kernel'}
+            </div>
+          )}
+          {showCredit && (
+            <div className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
+              Developed by Slimani Salim
             </div>
           )}
         </div>

@@ -2,6 +2,40 @@ import { RepoFile } from '../types/os';
 
 export const REPO_FILES: RepoFile[] = [
   {
+    path: 'README.md',
+    folder: 'root',
+    name: 'README.md',
+    language: 'markdown',
+    summaryEn: 'Official English README documenting UniSysDz architecture, features, Live USB instructions, and author credits.',
+    summaryAr: 'ملف README الرسمي باللغة الإنجليزية يوثق معمارية UniSysDz وميزاته وتعليمات التشغيل.',
+    content: `# UniSysDz — Independent Algerian Operating System
+
+**Slogan:** *Independent Algerian Operating System — Built from Scratch with Rust & Upstream Linux*
+**Developed by:** Slimani Salim
+
+## Overview
+UniSysDz is an original, standalone operating system built from the ground up with no parent distribution (no Debian, Ubuntu, Arch, KDE, or systemd dependencies).
+
+## Core Stack
+- **Kernel:** Upstream Linux 6.12 LTS
+- **Init (PID 1):** unisysdz-init (Pure Rust)
+- **Compositor:** unisysdz-compositor (Smithay Wayland in Rust)
+- **Shell & UI:** unisysdz-shell (Rust)
+- **Package Manager:** dzpkg (.dzpkg zstd + Ed25519) & Flatpak
+- **Boot & Storage:** UEFI + Legacy BIOS Live USB with LUKS2 persistence
+
+## Quick Build & QEMU Verification
+\`\`\`bash
+cargo test --workspace
+sudo ./live-usb/build-iso.sh --arch amd64 --kernel 6.12-lts
+./scripts/test-qemu.sh ./build/unisysdz-1.0-amd64-hybrid.iso
+\`\`\`
+
+---
+Developed by Slimani Salim · License: GPL-3.0-or-later
+`,
+  },
+  {
     path: 'Cargo.toml',
     folder: 'root',
     name: 'Cargo.toml',
@@ -27,7 +61,7 @@ members = [
 version = "1.0.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-authors = ["UniSysDz Algerian Systems Engineering Team"]
+authors = ["Slimani Salim — UniSysDz Systems Engineering"]
 
 [workspace.dependencies]
 tokio = { version = "1.41", features = ["full"] }

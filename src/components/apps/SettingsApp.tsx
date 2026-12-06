@@ -309,8 +309,12 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
 
         {tab === 'about' && (
           <div className="space-y-4 max-w-xl text-xs">
-            <UniSysDzLogo size={40} showText showSlogan lang={lang} />
+            <UniSysDzLogo size={42} showText showSlogan showCredit lang={lang} />
             <div className="divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
+              <div className="py-2.5 flex justify-between">
+                <span className="text-slate-500">Developed by</span>
+                <span className="font-semibold">Slimani Salim</span>
+              </div>
               <div className="py-2.5 flex justify-between">
                 <span className="text-slate-500">Lineage</span>
                 <span className="font-medium">Independent Sovereign OS (Zero Parent Distro)</span>

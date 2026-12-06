@@ -13,6 +13,8 @@ export const WALLPAPERS = {
   dark: '/src/assets/images/rustlinux_wallpaper_dark_1796572316105.jpg',
   light: '/src/assets/images/rustlinux_wallpaper_light_1796572317104.jpg',
   usbHardware: '/src/assets/images/rustlinux_usb_hardware_1796572317153.jpg',
+  emblem: '/src/assets/images/unisysdz_logo_emblem_1796573923916.jpg',
+  showcase: '/src/assets/images/unisysdz_os_showcase_1796573925698.jpg',
 };
 
 export const INITIAL_VFS: VfsNode[] = [
@@ -35,6 +37,7 @@ export const INITIAL_VFS: VfsNode[] = [
     modifiedAt: '2026-12-06 08:02',
     content: `UniSysDz 1.0 LTS — Independent Algerian Operating System
 =========================================================
+Developed by Slimani Salim
 
 UniSysDz is an original, self-contained operating system built from scratch around an upstream Linux 6.12 LTS kernel and a pure Rust userland — with no parent distribution.
 
@@ -103,6 +106,28 @@ Core Native Rust Stack Running:
     sizeBytes: 2184000,
     modifiedAt: '2026-12-06 08:00',
     content: '[JPEG Image · 1920x1080 · Default Light Desktop Wallpaper]',
+    readonly: true,
+  },
+  {
+    id: 'pic-emblem',
+    name: 'UniSysDz_Emblem_Logo.jpg',
+    type: 'file',
+    parentId: 'pictures',
+    imageSrc: WALLPAPERS.emblem,
+    sizeBytes: 980400,
+    modifiedAt: '2026-12-06 08:18',
+    content: '[JPEG Image · UniSysDz Official Algerian OS Emblem · Developed by Slimani Salim]',
+    readonly: true,
+  },
+  {
+    id: 'pic-showcase',
+    name: 'UniSysDz_Workstation.jpg',
+    type: 'file',
+    parentId: 'pictures',
+    imageSrc: WALLPAPERS.showcase,
+    sizeBytes: 2140000,
+    modifiedAt: '2026-12-06 08:18',
+    content: '[JPEG Image · UniSysDz Running on Laptop + Live USB · Developed by Slimani Salim]',
     readonly: true,
   },
   {

@@ -122,6 +122,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
               '  \\___/|_| |_|_|____/ \\__, |___/____//___| ',
               '                      |___/                ',
               'OS:         UniSysDz 1.0 LTS (Independent Sovereign OS)',
+              'Developer:  Slimani Salim',
               'Lineage:    Original From Scratch · Zero Parent Distro',
               'Kernel:     Upstream Linux 6.12.9-lts-amd64',
               'Init:       unisysdz-init (Rust PID 1)',

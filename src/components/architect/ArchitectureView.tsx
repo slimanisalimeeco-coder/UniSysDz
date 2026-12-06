@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Check, Cpu, HardDrive, Layers, ShieldCheck, Terminal } from 'lucide-react';
+import { WALLPAPERS } from '../../data/osDefaults';
 import { ArchitectureDecision, Language } from '../../types/os';
 import { UniSysDzLogo } from '../common/UniSysDzLogo';
 
@@ -19,6 +20,8 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
   onJumpToWorkspace,
 }) => {
   const isAr = lang === 'ar';
+  const [heroImgError, setHeroImgError] = useState(false);
+  const [emblemError, setEmblemError] = useState(false);
 
   const stackSummary = [
     {
@@ -82,51 +85,93 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
       className="min-h-[calc(100vh-57px)] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
     >
       <div className="max-w-6xl mx-auto px-6 py-10 space-y-12">
-        {/* Hero & Language Toggle */}
-        <div className="flex flex-wrap items-end justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
-          <div className="space-y-4 max-w-2xl">
-            <UniSysDzLogo size={44} showText showSlogan lang={lang} />
-            <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
-              {isAr
-                ? 'معمارية نظام التشغيل الجزائري المستقل UniSysDz'
-                : 'UniSysDz Independent OS Architecture'}
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              {isAr
-                ? 'نظام تشغيل أصلي ومستقل بالكامل لا يتبع أي توزيعة أو نظام تشغيل آخر. يُبنى مباشرة فوق نواة Linux 6.12 LTS ومشرف إقلاع PID 1 ومؤلف Wayland ومدير حزم dzpkg مطورة كلها بلغة Rust.'
-                : 'An original, standalone operating system that does not derive from or follow any parent distribution. Built directly on the upstream Linux 6.12 LTS kernel with a Rust PID 1 init, native Smithay Wayland compositor, and independent dzpkg package manager.'}
-            </p>
-          </div>
+        {/* Hero & Language Toggle with Official Emblem & Showcase Image */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pb-10 border-b border-slate-200 dark:border-slate-800">
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3.5">
+                {!emblemError ? (
+                  <img
+                    src={WALLPAPERS.emblem}
+                    alt="UniSysDz Official Emblem"
+                    referrerPolicy="no-referrer"
+                    onError={() => setEmblemError(true)}
+                    className="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-slate-800 shadow-sm shrink-0"
+                  />
+                ) : (
+                  <UniSysDzLogo size={52} />
+                )}
+                <div>
+                  <div className="text-lg font-bold tracking-tight">UniSysDz</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                    {isAr
+                      ? 'نظام تشغيل جزائري أصلي ومستقل · نواة Linux و Rust'
+                      : 'Independent Algerian Operating System · Sovereign Rust & Linux'}
+                  </div>
+                  <div className="text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
+                    Developed by Slimani Salim
+                  </div>
+                </div>
+              </div>
 
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
+                {isAr
+                  ? 'معمارية نظام التشغيل الجزائري المستقل UniSysDz'
+                  : 'UniSysDz Independent OS Architecture'}
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                {isAr
+                  ? 'نظام تشغيل أصلي ومستقل بالكامل لا يتبع أي توزيعة أو نظام تشغيل آخر. يُبنى مباشرة فوق نواة Linux 6.12 LTS ومشرف إقلاع PID 1 ومؤلف Wayland ومدير حزم dzpkg مطورة كلها بلغة Rust.'
+                  : 'An original, standalone operating system that does not derive from or follow any parent distribution. Built directly on the upstream Linux 6.12 LTS kernel with a Rust PID 1 init, native Smithay Wayland compositor, and independent dzpkg package manager.'}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <button
+                  onClick={() => onChangeLang('en')}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                    !isAr
+                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  English
+                </button>
+                <button
+                  onClick={() => onChangeLang('ar')}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                    isAr
+                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  العربية
+                </button>
+              </div>
               <button
-                onClick={() => onChangeLang('en')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                  !isAr
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
-                }`}
+                onClick={onJumpToWorkspace}
+                className="px-4 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 whitespace-nowrap"
               >
-                English
-              </button>
-              <button
-                onClick={() => onChangeLang('ar')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                  isAr
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                العربية
+                {isAr ? 'استعراض شيفرة Rust' : 'Inspect Cargo Workspace'}
               </button>
             </div>
-            <button
-              onClick={onJumpToWorkspace}
-              className="px-4 py-2 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 whitespace-nowrap"
-            >
-              {isAr ? 'استعراض شيفرة Rust' : 'Inspect Cargo Workspace'}
-            </button>
+          </div>
+
+          <div className="lg:col-span-6 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 min-h-[260px]">
+            {!heroImgError ? (
+              <img
+                src={WALLPAPERS.showcase}
+                alt="UniSysDz Independent OS Running on Laptop with Live USB Boot Drive"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgError(true)}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-slate-300 space-y-3">
+                <UniSysDzLogo size={56} showText showSlogan showCredit lang={lang} />
+              </div>
+            )}
           </div>
         </div>
 
@@ -392,6 +437,13 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
             zram · squashfs-zstd · overlayfs
           </div>
         </section>
+
+        <footer className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <span>UniSysDz — Independent Algerian Operating System</span>
+          <span className="font-medium text-slate-700 dark:text-slate-200">
+            Developed by Slimani Salim
+          </span>
+        </footer>
       </div>
     </div>
   );
