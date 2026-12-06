@@ -1,0 +1,8 @@
+{
+  "name": "RustLinux",
+  "description": "A modern Windows-like Linux operating system powered by the Linux LTS kernel, Rust system components, and bootable Live USB persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
