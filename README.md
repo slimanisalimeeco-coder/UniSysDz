@@ -1,10 +1,10 @@
 <div align="center">
   <img src="src/assets/images/unisysdz_brand_emblem_1796574367679.jpg" alt="UniSysDz Official Operating System Logo" width="120" />
 
-  <h1>UniSysDz <small>v1.1.0 LTS</small></h1>
+  <h1>UniSysDz <small>v1.2.0 LTS</small></h1>
   <p><strong>Independent Algerian Operating System — Built from Scratch with Rust &amp; Upstream Linux</strong></p>
   <p><em>"Sovereign Engineering · Zero Parent Distribution · Live USB Ready"</em></p>
-  <p><strong>Developed by Slimani Salim</strong> · <a href="RELEASE_NOTES.md">Release Notes (v1.1.0)</a> · <a href="CHANGELOG.md">Changelog</a></p>
+  <p><strong>Developed by Slimani Salim</strong> · <a href="RELEASE_NOTES.md">Release Notes (v1.2.0)</a> · <a href="CHANGELOG.md">Changelog</a></p>
 </div>
 
 <p align="center">
@@ -25,7 +25,7 @@ UniSysDz boots directly from a **Live USB** flash drive without modifying intern
 
 | Layer | Component | Implementation |
 | --- | --- | --- |
-| **Release** | `v1.1.0 LTS` ("El-Djazair") | Independent Sovereign Build · December 2026 |
+| **Release** | `v1.2.0 LTS` ("Tassili") | Independent Sovereign Build · December 2026 |
 | **Lineage** | Sovereign Original OS | Built from scratch · Zero parent distribution |
 | **Kernel** | Upstream Linux 6.12 LTS | Compiled directly with `unisysdz-lts.conf` (`zram`, `overlayfs`, `nftables`) |
 | **PID 1 Init** | `unisysdz-init` | Pure Rust init & service supervisor |
@@ -83,7 +83,7 @@ unisysdz/
 ├── live-usb/              # Standalone SquashFS + grub-mkrescue ISO builder
 ├── scripts/               # QEMU UEFI verification & audit scripts
 ├── CHANGELOG.md           # Semantic version release history
-├── RELEASE_NOTES.md       # Release v1.1.0 LTS ("El-Djazair") summary
+├── RELEASE_NOTES.md       # Release v1.2.0 LTS ("Tassili") summary
 └── Cargo.toml             # Unified Rust Cargo workspace
 ```
 
@@ -99,18 +99,18 @@ cargo test --workspace
 sudo ./live-usb/build-iso.sh --arch amd64 --kernel 6.12-lts
 
 # 3. Boot and verify Live USB persistence in QEMU
-./scripts/test-qemu.sh ./build/unisysdz-1.1.0-amd64-hybrid.iso
+./scripts/test-qemu.sh ./build/unisysdz-1.2.0-amd64-hybrid.iso
 ```
 
 ---
 
 ## Flashing to a USB Drive
 
-- **Windows (Rufus / Balena Etcher)**: Select `unisysdz-1.1.0-amd64-hybrid.iso`, set partition scheme to **GPT (UEFI)** or **MBR**, allocate persistent partition space if desired, and flash to a 16 GB+ USB 3.0 drive.
+- **Windows (Rufus / Balena Etcher)**: Select `unisysdz-1.2.0-amd64-hybrid.iso`, set partition scheme to **GPT (UEFI)** or **MBR**, allocate persistent partition space if desired, and flash to a 16 GB+ USB 3.0 drive.
 - **Linux (`dd`)**:
   ```bash
-  sha256sum -c build/unisysdz-1.1.0-amd64-hybrid.iso.sha256
-  sudo dd if=build/unisysdz-1.1.0-amd64-hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync
+  sha256sum -c build/unisysdz-1.2.0-amd64-hybrid.iso.sha256
+  sudo dd if=build/unisysdz-1.2.0-amd64-hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync
   ```
 
 ---

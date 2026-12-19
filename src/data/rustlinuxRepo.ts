@@ -28,11 +28,11 @@ UniSysDz is an original, standalone operating system built from the ground up wi
 \`\`\`bash
 cargo test --workspace
 sudo ./live-usb/build-iso.sh --arch amd64 --kernel 6.12-lts
-./scripts/test-qemu.sh ./build/unisysdz-1.1.0-amd64-hybrid.iso
+./scripts/test-qemu.sh ./build/unisysdz-1.2.0-amd64-hybrid.iso
 \`\`\`
 
 ---
-Release v1.1.0 LTS ("El-Djazair") · Developed by Slimani Salim · License: GPL-3.0-or-later
+Release v1.2.0 LTS ("Tassili") · Developed by Slimani Salim · License: GPL-3.0-or-later
 `,
   },
   {
@@ -40,13 +40,19 @@ Release v1.1.0 LTS ("El-Djazair") · Developed by Slimani Salim · License: GPL-
     folder: 'root',
     name: 'CHANGELOG.md',
     language: 'markdown',
-    summaryEn: 'Release changelog tracking UniSysDz v1.1.0 LTS ("El-Djazair") and v1.0.0 milestones.',
-    summaryAr: 'سجل الإصدارات لنظام UniSysDz مع تفاصيل الإصدار v1.1.0 LTS.',
+    summaryEn: 'Release changelog tracking UniSysDz v1.2.0 LTS ("Tassili"), v1.1.0, and v1.0.0 milestones.',
+    summaryAr: 'سجل الإصدارات لنظام UniSysDz مع تفاصيل الإصدار v1.2.0 LTS.',
     content: `# Changelog
 
+## [1.2.0] - 2026-12-19 — "Tassili" LTS Release
+- Replaced emblem with modern geometric hexagonal kernel UniSysDz logo (flag-free)
+- Added Universal Linux Compatibility Layer: Dual-ABI (musl + glibc 2.40), FHS 3.0 & dzbox
+- Added compatibility for Debian/Ubuntu, Fedora/RHEL, Arch/Manjaro, openSUSE, and Alpine
+- Supported .dzpkg, Flatpak, AppImage, Snap, .deb, .rpm, .pkg.tar.zst, .apk, and Nix packages
+- Added Software Center format filters, Compatibility Hub package detector, and Terminal distro CLI routing
+
 ## [1.1.0] - 2026-12-06 — "El-Djazair" LTS Release
-- Added official UniSysDz Algerian OS emblem, workstation showcase imagery, and English README.md
-- Added Slimani Salim developer attribution across workspace metadata and desktop surfaces
+- Added official English README.md, brand imagery, and Slimani Salim attribution across UI
 - Bumped Cargo workspace, GRUB entries, and Live USB ISO image targets to v1.1.0
 
 ## [1.0.0] - 2026-12-06 — Initial Sovereign Release
@@ -77,7 +83,7 @@ members = [
 ]
 
 [workspace.package]
-version = "1.1.0"
+version = "1.2.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 authors = ["Slimani Salim — UniSysDz Systems Engineering"]
@@ -106,7 +112,7 @@ use std::process::Command;
 use tracing::{info, warn};
 
 fn main() -> Result<()> {
-    println!("[unisysdz-init] Booting UniSysDz 1.1.0 Independent Algerian OS (PID 1)");
+    println!("[unisysdz-init] Booting UniSysDz 1.2.0 Independent Algerian OS (PID 1)");
 
     mount_core_filesystems();
     info!("Mounted /proc, /sys, /dev, and overlayfs root");
@@ -188,22 +194,22 @@ insmod gfxterm
 set gfxmode=auto
 terminal_output gfxterm
 
-menuentry "UniSysDz 1.1.0 Live USB (Persistent Storage)" {
+menuentry "UniSysDz 1.2.0 Live USB (Persistent Storage)" {
     linux /boot/vmlinuz-6.12-lts root=live:UNISYSDZ init=/sbin/unisysdz-init persistence=luks quiet splash
     initrd /boot/initramfs-unisysdz.img
 }
 
-menuentry "UniSysDz 1.1.0 Live USB (RAM Only - No Persistence)" {
+menuentry "UniSysDz 1.2.0 Live USB (RAM Only - No Persistence)" {
     linux /boot/vmlinuz-6.12-lts root=live:UNISYSDZ init=/sbin/unisysdz-init toram quiet splash
     initrd /boot/initramfs-unisysdz.img
 }
 
-menuentry "UniSysDz 1.1.0 Lightweight Mode (4GB RAM / Older Hardware)" {
+menuentry "UniSysDz 1.2.0 Lightweight Mode (4GB RAM / Older Hardware)" {
     linux /boot/vmlinuz-6.12-lts root=live:UNISYSDZ init=/sbin/unisysdz-init unisysdz.profile=lightweight zram=1 quiet
     initrd /boot/initramfs-unisysdz.img
 }
 
-menuentry "UniSysDz 1.1.0 Safe Graphics (nomodeset)" {
+menuentry "UniSysDz 1.2.0 Safe Graphics (nomodeset)" {
     linux /boot/vmlinuz-6.12-lts root=live:UNISYSDZ init=/sbin/unisysdz-init nomodeset
     initrd /boot/initramfs-unisysdz.img
 }
@@ -477,7 +483,7 @@ set -euo pipefail
 
 ARCH="x86_64"
 KERNEL_VER="6.12.9"
-ISO_NAME="unisysdz-1.1.0-amd64-hybrid.iso"
+ISO_NAME="unisysdz-1.2.0-amd64-hybrid.iso"
 ROOTFS="$(pwd)/build/rootfs"
 ISO_STAGE="$(pwd)/build/iso"
 
@@ -499,7 +505,7 @@ echo "[4/5] Compressing standalone RootFS with SquashFS (zstd)..."
 mksquashfs "$ROOTFS" "$ISO_STAGE/live/filesystem.squashfs" -comp zstd -Xcompression-level 19 -noappend
 
 echo "[5/5] Creating UEFI + Legacy BIOS Hybrid ISO via grub-mkrescue..."
-grub-mkrescue -o "./build/$ISO_NAME" "$ISO_STAGE" -- -volid "UNISYSDZ_1_1_0"
+grub-mkrescue -o "./build/$ISO_NAME" "$ISO_STAGE" -- -volid "UNISYSDZ_1_2_0"
 sha256sum "./build/$ISO_NAME" > "./build/$ISO_NAME.sha256"
 echo "Done: build/$ISO_NAME"
 `,
@@ -514,7 +520,7 @@ echo "Done: build/$ISO_NAME"
     content: `#!/usr/bin/env bash
 set -euo pipefail
 
-ISO_PATH="\${1:-./build/unisysdz-1.1.0-amd64-hybrid.iso}"
+ISO_PATH="\${1:-./build/unisysdz-1.2.0-amd64-hybrid.iso}"
 PERSIST_IMG="./build/usb-persistence-test.img"
 
 if [ ! -f "$PERSIST_IMG" ]; then

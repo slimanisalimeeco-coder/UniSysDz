@@ -36,9 +36,9 @@ export const INITIAL_VFS: VfsNode[] = [
     parentId: 'docs',
     sizeBytes: 642,
     modifiedAt: '2026-12-06 08:02',
-    content: `UniSysDz 1.1.0 LTS — Independent Algerian Operating System
+    content: `UniSysDz 1.2.0 LTS — Independent Algerian Operating System
 =========================================================
-Developed by Slimani Salim · Release v1.1.0 (El-Djazair)
+Developed by Slimani Salim · Release v1.2.0 (Tassili)
 
 UniSysDz is an original, self-contained operating system built from scratch around an upstream Linux 6.12 LTS kernel and a pure Rust userland — with no parent distribution.
 
@@ -51,25 +51,30 @@ Core Native Rust Stack Running:
 - unisysdz-shell      : Native UniSysDz desktop shell, launcher & snap manager
 - unisysdz-netd       : NetworkManager D-Bus service daemon
 - unisysdz-persistd   : LUKS2 overlayfs persistence manager
+- unisysdz-compatd    : Universal Linux Dual-ABI (musl + glibc) & dzbox bridge
 - dzpkg               : Native signed .dzpkg zstd package manager
 `,
   },
   {
     id: 'release-notes-doc',
-    name: 'Release_Notes_v1.1.0.md',
+    name: 'Release_Notes_v1.2.0.md',
     type: 'file',
     parentId: 'docs',
-    sizeBytes: 512,
-    modifiedAt: '2026-12-06 08:22',
-    content: `# UniSysDz v1.1.0 LTS — Release Notes
-Release Date: 2026-12-06 · Codename: El-Djazair
+    sizeBytes: 840,
+    modifiedAt: '2026-12-19 05:47',
+    content: `# UniSysDz v1.2.0 LTS — Release Notes
+Release Date: 2026-12-19 · Codename: Tassili
 Developed by: Slimani Salim
 
 Highlights:
-- Official English README.md and Algerian OS Emblem / Showcase artwork
-- Unified 12 built-in native applications & hardware driver matrix
-- Pure Rust PID 1 (unisysdz-init), Smithay Wayland compositor, and dzpkg
-- Bootable hybrid UEFI + Legacy BIOS Live USB ISO (unisysdz-1.1.0-amd64-hybrid.iso)
+- Modern geometric hexagonal kernel brand emblem (flag-free SVG & studio render)
+- Universal Linux distro compatibility: Debian/Ubuntu, Fedora/RHEL, Arch/Manjaro, openSUSE, and Alpine
+- Support for all major Linux package formats: .dzpkg, Flatpak, AppImage, Snap, .deb, .rpm, .pkg.tar.zst, .apk, Nix, and Rust crates
+- Dual-ABI (musl + glibc 2.40), FHS 3.0 compatibility layer, and rootless dzbox container bridges
+- Upgraded Software Center with format filters & CLI command preview
+- Upgraded Compatibility Hub with package auto-detection, distro bridge toggles, and Wine/KVM tab
+- Terminal routing for dzbox, abi, apt, dpkg, dnf, rpm, pacman, zypper, apk, snap, appimage, and nix
+- Bootable hybrid UEFI + Legacy BIOS Live USB ISO target (unisysdz-1.2.0-amd64-hybrid.iso)
 `,
   },
   {
@@ -78,8 +83,8 @@ Highlights:
     type: 'file',
     parentId: 'docs',
     sizeBytes: 1420800,
-    modifiedAt: '2026-12-06 08:04',
-    content: `UniSysDz 1.1.0 LTS — Independent Operating System Manual
+    modifiedAt: '2026-12-19 05:47',
+    content: `UniSysDz 1.2.0 LTS — Independent Operating System Manual
 1. Zero Parent Distribution: Built from Upstream Linux 6.12 LTS + Pure Rust Userland
 2. Booting from Live USB (UEFI Secure Boot & Legacy BIOS)
 3. Activating LUKS2 Encrypted Persistence (/mnt/usb-persist)
@@ -162,12 +167,12 @@ Highlights:
   },
   {
     id: 'iso-file',
-    name: 'unisysdz-1.1.0-amd64-hybrid.iso',
+    name: 'unisysdz-1.2.0-amd64-hybrid.iso',
     type: 'file',
     parentId: 'downloads',
-    sizeBytes: 1712000000,
-    modifiedAt: '2026-12-06 08:22',
-    content: '[Binary ISO 9660 Hybrid Image — Release v1.1.0 LTS — 1.59 GiB — SHA256 verified]',
+    sizeBytes: 1794000000,
+    modifiedAt: '2026-12-19 05:47',
+    content: '[Binary ISO 9660 Hybrid Image — Release v1.2.0 LTS (Tassili) — 1.67 GiB — SHA256 verified]',
     readonly: true,
   },
   {
@@ -824,8 +829,8 @@ export const BUILD_PHASES: BuildPhase[] = [
     summaryEn: 'Compile pure upstream Linux 6.12 LTS kernel and unisysdz-init (PID 1) without any parent distribution.',
     summaryAr: 'بناء نواة Linux 6.12 LTS الأصلية مع مشرف الإقلاع unisysdz-init بلغة Rust دون التبعية لأي توزيعة.',
     command: 'sudo ./live-usb/build-iso.sh --arch amd64 --kernel 6.12-lts',
-    expectedResultEn: 'Produces independent rootfs, initramfs, and unisysdz-1.1.0-amd64-hybrid.iso (~1.59 GiB).',
-    expectedResultAr: 'إنتاج نظام ملفات مستقل وملف ISO هجين بحجم ~1.59 جيجابايت جاهز للإقلاع.',
+    expectedResultEn: 'Produces independent rootfs, initramfs, and unisysdz-1.2.0-amd64-hybrid.iso (~1.67 GiB).',
+    expectedResultAr: 'إنتاج نظام ملفات مستقل وملف ISO هجين بحجم ~1.67 جيجابايت جاهز للإقلاع.',
   },
   {
     phase: 2,
@@ -913,7 +918,7 @@ export const BUILD_PHASES: BuildPhase[] = [
     titleAr: 'الاختبار الشامل في QEMU وإصدار ISO النهائي',
     summaryEn: 'Boot hybrid ISO in QEMU UEFI & BIOS modes, verify checksums, and publish USB flashing guide.',
     summaryAr: 'اختبار الإقلاع عبر QEMU بوضعي UEFI وLegacy BIOS وتوليد بصمة SHA256.',
-    command: './scripts/test-qemu.sh ./build/unisysdz-1.1.0-amd64-hybrid.iso',
+    command: './scripts/test-qemu.sh ./build/unisysdz-1.2.0-amd64-hybrid.iso',
     expectedResultEn: 'ISO boots cleanly to desktop in QEMU with functional USB persistence.',
     expectedResultAr: 'إقلاع كامل لسطح المكتب في QEMU مع التحقق من حفظ البيانات.',
   },

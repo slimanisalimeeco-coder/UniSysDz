@@ -60,10 +60,10 @@ export const LiveUsbGuideView: React.FC<LiveUsbGuideViewProps> = ({
                 className="flex items-center gap-2 px-4 py-2.5 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700"
               >
                 <Download className="w-4 h-4" />
-                <span>{isAr ? 'تنزيل حزمة الإصدار v1.1.0' : 'Download Release v1.1.0 Kit'}</span>
+                <span>{isAr ? 'تنزيل حزمة الإصدار v1.2.0' : 'Download Release v1.2.0 Kit'}</span>
               </button>
               <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                {isAr ? 'الإصدار v1.1.0 LTS · متوافق مع 4GB/8GB RAM' : 'Release v1.1.0 LTS · 4 GB & 8 GB+ RAM'}
+                {isAr ? 'الإصدار v1.2.0 LTS · متوافق مع 4GB/8GB RAM' : 'Release v1.2.0 LTS · 4 GB & 8 GB+ RAM'}
               </span>
             </div>
           </div>
@@ -130,8 +130,8 @@ export const LiveUsbGuideView: React.FC<LiveUsbGuideViewProps> = ({
                   step: '02',
                   titleAr: 'تحديد ملف UniSysDz ISO',
                   titleEn: 'Select Hybrid ISO',
-                  bodyAr: 'اختر unisysdz-1.1.0-amd64-hybrid.iso واضبط Partition Scheme على GPT (UEFI) أو MBR.',
-                  bodyEn: 'Load unisysdz-1.1.0-amd64-hybrid.iso. Set Partition scheme to GPT (UEFI) or MBR.',
+                  bodyAr: 'اختر unisysdz-1.2.0-amd64-hybrid.iso واضبط Partition Scheme على GPT (UEFI) أو MBR.',
+                  bodyEn: 'Load unisysdz-1.2.0-amd64-hybrid.iso. Set Partition scheme to GPT (UEFI) or MBR.',
                 },
                 {
                   step: '03',
@@ -171,13 +171,13 @@ export const LiveUsbGuideView: React.FC<LiveUsbGuideViewProps> = ({
               </div>
               <pre dir="ltr" className="p-4 rounded-lg bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto">
 {`# 1. Verify ISO integrity
-sha256sum -c build/unisysdz-1.1.0-amd64-hybrid.iso.sha256
+sha256sum -c build/unisysdz-1.2.0-amd64-hybrid.iso.sha256
 
 # 2. Identify your USB device (e.g., /dev/sdb — double check with lsblk!)
 lsblk -d -o NAME,SIZE,MODEL,TRAN
 
 # 3. Flash ISO cleanly to USB
-sudo dd if=build/unisysdz-1.1.0-amd64-hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync`}
+sudo dd if=build/unisysdz-1.2.0-amd64-hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync`}
               </pre>
             </div>
           )}

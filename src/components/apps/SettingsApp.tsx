@@ -314,7 +314,7 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
               <div className="py-2.5 flex justify-between">
                 <span className="text-slate-500">Release</span>
                 <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
-                  v1.1.0 LTS (El-Djazair)
+                  v1.2.0 LTS (Tassili)
                 </span>
               </div>
               <div className="py-2.5 flex justify-between">

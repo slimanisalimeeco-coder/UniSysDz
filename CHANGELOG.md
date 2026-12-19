@@ -6,18 +6,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.2.0] - 2026-12-19 — "Tassili" LTS Release
+
+### Added
+- **Universal Linux Distribution Compatibility (`dzbox` / `unisysdz-compatd`)**: Added rootless container bridges and dual-ABI (`musl` + `glibc 2.40`) / FHS 3.0 compatibility for **Debian / Ubuntu / Linux Mint**, **Fedora / RHEL / AlmaLinux / Rocky**, **Arch Linux / Manjaro / EndeavourOS**, **openSUSE Tumbleweed / Leap**, and **Alpine Linux**.
+- **All Major Linux Package Formats**: Extended `SoftwarePackage` and `dzpkg` catalog to support `.dzpkg`, `Flatpak`, `AppImage` (FUSE3), `Snap` (`snapd` bridge), `.deb`, `.rpm`, `.pkg.tar.zst`, `.apk`, `Nix` (`/nix/store`), and `Rust Crate`.
+- **Upgraded Universal Software Center**: Added interactive package format filter tabs, source distribution metadata, copyable CLI install commands, and an empty state with filter reset.
+- **Upgraded Compatibility Hub**: Added a primary **Linux Distros & Packages** tab featuring an automatic package-type detector/installer (`.deb`, `.rpm`, `.pkg.tar.zst`, `.apk`, `.AppImage`, `.flatpak`, `.snap`, `nixpkgs#...`) and live bridge toggles alongside the existing **Windows (Wine / KVM)** tab.
+- **Universal Terminal CLI Routing**: Added `dzbox`, `abi`, `ldd`, `apt`, `dpkg`, `dnf`, `rpm`, `pacman`, `zypper`, `apk`, `snap`, `appimage`, and `nix` commands in `unisysdz-term`, plus updated `unisysfetch`, `dzctl`, and `help`.
+- **Architecture & Workspace Expansion**: Added `04. Universal Linux Distribution & Software Compatibility` section in `ArchitectureView`, added `compat/src/main.rs` (`unisysdz-compatd`) to `Cargo.toml` and `WorkspaceExplorerView`, and added `compat/src` to the bootstrap script export.
+- **Compatibility Handbook Link**: Added `Universal Linux Compatibility (dzbox & Dual ABI)` reference link in `UniSysDz Web`.
+
+### Changed
+- **Brand Identity Redesign**: Replaced the previous flag-based emblem with a modern, flag-free geometric hexagonal kernel logo (`unisysdz_brand_emblem` studio render + redesigned SVG mark in `UniSysDzLogo`).
+- Renamed desktop shortcut and browser link from `Compat Bridge` to `Compat Hub` (`مركز التوافق`).
+- Bumped package, Cargo workspace, GRUB menu entries, `unisysdz-init`, `build-iso.sh`, `test-qemu.sh`, VFS release notes (`Release_Notes_v1.2.0.md`), and `README.md` to `v1.2.0 LTS ("Tassili")`.
+
+---
+
 ## [1.1.0] - 2026-12-06 — "El-Djazair" LTS Release
 
 ### Added
-- **Official Brand Identity**: Added the brushed-metallic UniSysDz hexagonal kernel logo (`unisysdz_brand_emblem`), workstation showcase artwork (`unisysdz_os_showcase`), and bilingual sovereign OS slogan.
-- **English Documentation**: Added root `README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`, and automated `.github/workflows/release.yml` workflow for tagged `v*` releases.
-- **Built-in Release Notes in VFS**: Added `Release_Notes_v1.1.0.md` and official brand assets inside `/home/live/Documents` and `/home/live/Pictures`.
-- **Attribution**: Added `Developed by Slimani Salim` across `README.md`, `Cargo.toml`, `ArchitectureView`, `SettingsApp`, `TerminalApp` (`unisysfetch`), Start Menu, and Lock Screen.
-- **Settings About Metadata**: Added `Release: v1.1.0 LTS (El-Djazair)` readout in System & Kernel settings.
+- Official English `README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`, and `.github/workflows/release.yml` workflow.
+- Workstation showcase artwork (`unisysdz_os_showcase`) and `Developed by Slimani Salim` attribution across UI and workspace metadata.
+- Release metadata display in System & Kernel settings.
 
 ### Changed
-- Bumped package and workspace release version to `1.1.0` (`package.json`, `Cargo.toml`, `unisysdz-1.1.0-amd64-hybrid.iso`).
-- Updated GRUB boot entries, `unisysdz-init`, `build-iso.sh`, `test-qemu.sh`, and Live USB flashing instructions to `v1.1.0`.
+- Bumped release version to `1.1.0` (`package.json`, `Cargo.toml`, `unisysdz-1.1.0-amd64-hybrid.iso`).
 
 ---
 
