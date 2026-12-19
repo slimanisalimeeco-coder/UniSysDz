@@ -115,6 +115,24 @@ sudo ./live-usb/build-iso.sh --arch amd64 --kernel 6.12-lts
 
 ---
 
+## Releases
+
+| Version | Codename | Status | Key Additions |
+| --- | --- | --- | --- |
+| **`v1.2.0`** | Tassili | **Latest** | Universal Linux compatibility (`dzbox` / Dual-ABI `musl` + `glibc`), all major package formats (`.deb`, `.rpm`, `.pkg.tar.zst`, `.apk`, `Flatpak`, `AppImage`, `Snap`, `Nix`), flag-free hexagonal logo, upgraded Software Center, Compat Hub & Terminal CLI routing |
+| **`v1.1.0`** | El-Djazair | Previous | English `README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`, GitHub Actions release workflow, workstation showcase art, `Developed by Slimani Salim` attribution |
+| **`v1.0.0`** | Initial | Legacy | Upstream Linux 6.12 LTS kernel, pure Rust PID 1 (`unisysdz-init`), Smithay Wayland compositor, `dzpkg`, 12 built-in apps & LUKS2 Live USB persistence |
+
+To publish all releases cleanly in order from your authenticated local machine:
+
+```bash
+gh auth login
+chmod +x scripts/publish-releases.sh
+./scripts/publish-releases.sh
+```
+
+---
+
 ## Author & Credits
 
 - **Operating System**: UniSysDz — Independent Algerian Operating System
