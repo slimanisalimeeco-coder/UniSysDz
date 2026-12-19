@@ -326,7 +326,7 @@ export const WebBrowserApp: React.FC<WebBrowserAppProps> = ({
                   onClick={() => onLaunchApp('wine-compat')}
                   className="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-600"
                 >
-                  {isAr ? 'توافق برامج Windows' : 'Open Windows Compatibility'}
+                  {isAr ? 'توافق برامج Linux و Windows' : 'Open Compatibility Hub'}
                 </button>
               </div>
             </div>

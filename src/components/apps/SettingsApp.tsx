@@ -343,7 +343,11 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
               </div>
               <div className="py-2.5 flex justify-between">
                 <span className="text-slate-500">Package Manager</span>
-                <span className="font-mono">dzpkg (.dzpkg zstd) + Flatpak</span>
+                <span className="font-mono text-right">dzpkg + Flatpak · AppImage · Snap · Nix</span>
+              </div>
+              <div className="py-2.5 flex justify-between">
+                <span className="text-slate-500">Linux Distro Compat</span>
+                <span className="font-mono text-right">.deb · .rpm · .pkg.tar.zst · .apk (Dual-ABI)</span>
               </div>
               <div className="py-2.5 flex justify-between">
                 <span className="text-slate-500">Boot Modes</span>

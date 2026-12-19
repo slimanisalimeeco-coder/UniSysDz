@@ -59,18 +59,45 @@ export interface VfsNode {
   readonly?: boolean;
 }
 
+export type PackageFormat =
+  | 'Native (.dzpkg)'
+  | 'Flatpak'
+  | 'AppImage'
+  | 'Snap'
+  | '.deb (Debian/Ubuntu)'
+  | '.rpm (Fedora/RHEL/SUSE)'
+  | '.pkg.tar.zst (Arch)'
+  | '.apk (Alpine)'
+  | 'Nix'
+  | 'Rust Crate';
+
 export interface SoftwarePackage {
   id: string;
   name: string;
   publisher: string;
   category: 'Productivity' | 'Utilities' | 'Development' | 'Media' | 'Compatibility' | 'Security';
-  format: 'Native (.dzpkg)' | 'Flatpak' | 'Rust Crate';
+  format: PackageFormat;
+  sourceDistro?: string;
+  installCmd?: string;
   version: string;
   sizeMb: number;
   descriptionEn: string;
   descriptionAr: string;
   permissions: string[];
   installed: boolean;
+}
+
+export interface LinuxDistroCompat {
+  id: string;
+  distroFamily: string;
+  distributions: string;
+  packageFormat: string;
+  packageManagers: string;
+  abiRuntime: string;
+  bridgeCommand: string;
+  defaultEnabled: boolean;
+  notesEn: string;
+  notesAr: string;
 }
 
 export interface HardwareDriver {

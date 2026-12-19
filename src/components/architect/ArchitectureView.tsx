@@ -53,9 +53,14 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
           : 'Headless / Minimal Console Profile',
     },
     {
-      componentEn: 'Package System',
-      componentAr: 'مدير الحزم الأصلي',
-      tech: 'dzpkg (.dzpkg zstd + Ed25519) + Sandboxed Flatpak',
+      componentEn: 'Package & Universal Compat',
+      componentAr: 'الحزم والتوافق الشامل مع Linux',
+      tech: 'dzpkg + Flatpak + AppImage + Snap + Nix + .deb/.rpm/.pkg.tar.zst/.apk',
+    },
+    {
+      componentEn: 'Cross-Distro Runtime (ABI)',
+      componentAr: 'طبقة توافق توزيعات Linux',
+      tech: 'Dual-ABI (musl + glibc 2.40) · FHS 3.0 · dzbox (Podman rootless)',
     },
     {
       componentEn: 'Audio & Networking',
@@ -415,6 +420,41 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* Universal Linux Compatibility Matrix */}
+        <section className="space-y-4">
+          <h2 className="text-xl font-semibold">
+            {isAr
+              ? '04. التوافق الشامل مع توزيعات وبرامج Linux'
+              : '04. Universal Linux Distribution & Software Compatibility'}
+          </h2>
+          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+            {isAr
+              ? 'يحافظ UniSysDz على استقلاليته التامة مع توفير طبقة توافق مزدوجة (musl + glibc و FHS 3.0 وحاويات dzbox) لتشغيل البرامج والحزم المصممة لجميع توزيعات Linux الرئيسية دون أي تعديل.'
+              : 'UniSysDz stays independent at its core while enabling dual-ABI (musl + glibc 2.40), FHS 3.0 paths, and rootless dzbox containers so software from every major Linux distribution runs smoothly.'}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { name: 'Debian / Ubuntu / Mint', fmt: '.deb · apt · dpkg', abi: 'glibc + FHS 3.0' },
+              { name: 'Fedora / RHEL / Alma', fmt: '.rpm · dnf · rpm', abi: 'glibc 2.40 multilib' },
+              { name: 'Arch / Manjaro / AUR', fmt: '.pkg.tar.zst · pacman', abi: 'glibc rolling' },
+              { name: 'openSUSE Tumbleweed', fmt: '.rpm · zypper', abi: 'glibc + dzbox' },
+              { name: 'Alpine / Void (musl)', fmt: '.apk · apk', abi: 'Native musl ABI' },
+              { name: 'Universal Bundles', fmt: 'Flatpak · AppImage · Snap · Nix', abi: 'FUSE3 + /nix/store' },
+            ].map((item) => (
+              <div
+                key={item.name}
+                className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5"
+              >
+                <div className="text-sm font-semibold">{item.name}</div>
+                <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                  {item.fmt}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">{item.abi}</div>
+              </div>
+            ))}
           </div>
         </section>
 

@@ -23,6 +23,7 @@ const REPO_FOLDERS = [
   'applications/',
   'security/',
   'package-manager/',
+  'compat/',
   'installer/',
   'live-usb/',
   'themes/',

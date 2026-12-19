@@ -98,9 +98,13 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
               '  lsblk           Show USB Live, LUKS2 Persist & protected internal disks',
               '  lsmod / lspci   Inspect loaded GPU, Wi-Fi, Audio & USB kernel drivers',
               '  dzctl           Show active unisysdz-init native Rust services',
-              '  dzpkg           List native .dzpkg & Flatpak packages',
+              '  dzpkg           List native .dzpkg & all compatible Linux packages',
+              '  dzbox           Show active Linux distro bridges (Debian/Fedora/Arch/SUSE/Alpine)',
+              '  apt / dnf / pacman / zypper / apk / nix / snap',
+              '                  Route distro package commands via UniSysDz compat bridge',
+              '  abi             Show dual-ABI (musl + glibc) & FHS 3.0 status',
               '  cargo           Show Rust toolchain info',
-              '  wine            Inspect optional compatibility bridge',
+              '  wine            Inspect optional Windows compatibility bridge',
               '  free            Show RAM usage (4GB/8GB optimization)',
               '  clear           Clear terminal screen',
             ].join('\n'),
@@ -128,7 +132,8 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
               'Init:       unisysdz-init (Rust PID 1)',
               'Compositor: unisysdz-compositor (Smithay Wayland)',
               'Shell:      unisysdz-shell 1.1.0 (Pure Rust)',
-              'Packages:   dzpkg (.dzpkg zstd) + Flatpak',
+              'Packages:   dzpkg + Flatpak + AppImage + Snap + Nix + .deb/.rpm/.pkg.tar.zst/.apk',
+              'Compat:     Dual-ABI (musl + glibc 2.40) · FHS 3.0 · dzbox',
               `Profile:    ${lightweightMode ? 'Lightweight (4GB RAM optimized)' : 'Full Native Desktop'}`,
               'USB Mode:   Live Boot + LUKS2 Persistent Storage (/mnt/usb-persist)',
             ].join('\n'),
@@ -281,6 +286,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
               'unisysdz-shell             412    active   Native Rust Desktop Shell',
               'unisysdz-netd              512    active   Rust Network D-Bus Bridge',
               'unisysdz-persistd          604    active   LUKS2 USB Persistence Daemon',
+              'unisysdz-compatd (dzbox)   668    active   Universal Linux Dual-ABI Bridge',
               'pipewire                   540    active   PipeWire Audio Engine',
               'nftables                   —      active   Kernel Packet Filter',
             ].join('\n'),
@@ -293,7 +299,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
           promptLine,
           {
             kind: 'output',
-            text: 'cargo 1.84.0 (stable) — Crates: init, compositor, shell, window-manager, file-manager, dzpkg, unisysdz-netd',
+            text: 'cargo 1.84.0 (stable) — Crates: init, compositor, shell, window-manager, file-manager, dzpkg, compat (dzbox), unisysdz-netd',
           },
         ]);
         break;
@@ -306,11 +312,83 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
             kind: 'output',
             text: packages
               .filter((p) => p.installed)
-              .map((p) => `${p.name.padEnd(36)} ${p.version.padEnd(10)} ${p.format}`)
+              .map((p) => `${p.name.padEnd(40)} ${p.version.padEnd(10)} ${p.format}`)
               .join('\n'),
           },
         ]);
         break;
+
+      case 'dzbox':
+        pushLines([
+          promptLine,
+          {
+            kind: 'output',
+            text: [
+              'BRIDGE          DISTRO FAMILY                    FORMAT         STATUS',
+              'ubuntu          Debian 12 / Ubuntu 24.04 / Mint  .deb (apt)     active',
+              'fedora          Fedora 41 / RHEL 9 / AlmaLinux   .rpm (dnf)     active',
+              'arch            Arch Linux / Manjaro / AUR       .pkg.tar.zst   active',
+              'opensuse        openSUSE Tumbleweed / Leap       .rpm (zypper)  on-demand',
+              'alpine          Alpine Linux 3.20 (native musl)  .apk (apk)     active',
+              'universal       Flatpak · AppImage · Snap · Nix  portable       active',
+            ].join('\n'),
+          },
+        ]);
+        break;
+
+      case 'abi':
+      case 'ldd':
+        pushLines([
+          promptLine,
+          {
+            kind: 'output',
+            text: [
+              'UniSysDz Dual-ABI & FHS 3.0 Compatibility Runtime:',
+              '  Native libc   : musl 1.2.5  (/lib/ld-musl-x86_64.so.1)',
+              '  Compat libc   : glibc 2.40  (/lib64/ld-linux-x86-64.so.2)',
+              '  Multilib 32   : i386 enabled for legacy Linux binaries & Steam/Wine',
+              '  FHS Paths     : /bin, /usr/bin, /lib64, /usr/lib, /nix/store symlinked',
+              '  Sandbox Layers: Flatpak, AppImage (FUSE3), Snap (snapd), Rootless Podman',
+            ].join('\n'),
+          },
+        ]);
+        break;
+
+      case 'apt':
+      case 'dpkg':
+      case 'dnf':
+      case 'rpm':
+      case 'pacman':
+      case 'zypper':
+      case 'apk':
+      case 'snap':
+      case 'appimage':
+      case 'nix': {
+        const bridgeMap: Record<string, string> = {
+          apt: 'ubuntu (Debian/Ubuntu .deb)',
+          dpkg: 'ubuntu (Debian/Ubuntu .deb)',
+          dnf: 'fedora (Fedora/RHEL .rpm)',
+          rpm: 'fedora (Fedora/RHEL/SUSE .rpm)',
+          pacman: 'arch (Arch/Manjaro .pkg.tar.zst)',
+          zypper: 'opensuse (openSUSE .rpm)',
+          apk: 'alpine (Alpine native musl .apk)',
+          snap: 'snapd userspace bridge',
+          appimage: 'FUSE3 AppImage launcher',
+          nix: '/nix/store reproducible profile',
+        };
+        pushLines([
+          promptLine,
+          {
+            kind: 'output',
+            text: [
+              `[unisysdz-compatd] Routing '${cmd}' through ${bridgeMap[cmd]}...`,
+              `Target: ${args.length > 0 ? args.join(' ') : '(status check — pass package name to install)'}`,
+              'Host Wayland, PipeWire audio, Mesa Vulkan, and ~/ files are forwarded seamlessly.',
+            ].join('\n'),
+          },
+        ]);
+        break;
+      }
 
       case 'wine':
         pushLines([

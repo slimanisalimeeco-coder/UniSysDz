@@ -31,9 +31,23 @@ UniSysDz boots directly from a **Live USB** flash drive without modifying intern
 | **PID 1 Init** | `unisysdz-init` | Pure Rust init & service supervisor |
 | **Compositor** | `unisysdz-compositor` | Native Rust Wayland compositor powered by Smithay |
 | **Desktop Shell** | `unisysdz-shell` | Custom Rust taskbar/dock, app launcher, Snap Layouts, & Virtual Desktops |
-| **Package Manager** | `dzpkg` | Native `.dzpkg` zstd archives with Ed25519 signatures + sandboxed Flatpak |
+| **Package Manager** | `dzpkg` + Universal Bridges | `.dzpkg`, Flatpak, AppImage, Snap, Nix, `.deb`, `.rpm`, `.pkg.tar.zst`, `.apk` |
+| **Linux Compatibility** | `unisysdz-compatd` (`dzbox`) | Dual-ABI (`musl` + `glibc 2.40`), FHS 3.0, rootless Podman distro bridges |
 | **Audio & Network** | PipeWire + `unisysdz-netd` | Low-latency PipeWire audio & asynchronous D-Bus networking |
 | **Storage Security** | `unisysdz-persistd` | AES-256-XTS LUKS2 encrypted USB persistence · Internal disks protected |
+
+---
+
+## Universal Linux Compatibility
+
+While **UniSysDz** remains an original, independent operating system with no parent distribution, its built-in **Dual-ABI (`musl` + `glibc 2.40`)**, **FHS 3.0**, and **`dzbox`** container bridge let you install and run software from every major Linux ecosystem:
+
+- **Debian / Ubuntu / Linux Mint** (`.deb`, `apt`, `dpkg`)
+- **Fedora / RHEL / AlmaLinux / Rocky** (`.rpm`, `dnf`, `rpm`)
+- **Arch Linux / Manjaro / EndeavourOS** (`.pkg.tar.zst`, `pacman`, AUR)
+- **openSUSE Tumbleweed / Leap** (`.rpm`, `zypper`)
+- **Alpine Linux** (`.apk`, native `musl` libc)
+- **Universal Portable Formats**: `Flatpak`, `AppImage` (FUSE3), `Snap` (`snapd` bridge), and `Nix` (`/nix/store`)
 
 ---
 
@@ -42,8 +56,9 @@ UniSysDz boots directly from a **Live USB** flash drive without modifying intern
 - **Files (`rustfm`)**: Multi-tab native file manager with Recycle Bin, file previews, and USB mount management.
 - **Web Browser (`UniSysDz Web`)**: Multi-tab browser preloaded with important OS, kernel, Rust, Flathub, and compatibility references.
 - **Hardware & Driver Manager**: Automatic `udev` / `lspci` detection for Intel (`i915`/`xe`), AMD (`amdgpu`/RADV), optional NVIDIA (`nvidia-drm`), Wi-Fi 6E (`iwlwifi`/`rtw89`), PipeWire audio, NTFS/exFAT USB storage, and CUPS/SANE printers.
-- **Software Center (`dzpkg` + Flatpak)**: Searchable catalog with explicit sandbox permission audits before installation.
-- **Terminal (`unisysdz-term`)**: Interactive shell supporting `unisysfetch`, `dzctl`, `dzpkg`, `lsmod`, `lspci`, `lsblk`, and `cargo`.
+- **Software Center (`dzpkg` + Universal Formats)**: Searchable catalog with format filters (`.dzpkg`, `Flatpak`, `AppImage`, `Snap`, `.deb`, `.rpm`, `Arch`, `.apk`, `Nix`) and permission audits.
+- **Compatibility Hub (`dzbox` + Wine/KVM)**: Inspect and route any Linux package format or major distro bridge, plus isolated Wine/Bottles/KVM support.
+- **Terminal (`unisysdz-term`)**: Interactive shell supporting `unisysfetch`, `dzctl`, `dzpkg`, `dzbox`, `abi`, `apt`, `dnf`, `pacman`, `zypper`, `apk`, `snap`, `nix`, `lsmod`, `lspci`, `lsblk`, and `cargo`.
 - **System Monitor & Task Manager**: Live CPU and RAM telemetry optimized for 4 GB and 8 GB+ machines (~420 MB idle footprint).
 - **Media, PDF & Archive Utilities**: Image Viewer with desktop screenshot capture, PDF/Markdown reader, `.tar.zst` archive compressor, Text Editor, and Calculator.
 - **Optional Compatibility Bridge**: Isolated Wine, Bottles, and KVM/QEMU support for legacy external binaries when needed.

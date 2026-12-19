@@ -179,6 +179,7 @@ export default function App() {
       'applications',
       'security/src',
       'package-manager/src',
+      'compat/src',
       'installer',
       'live-usb',
       'themes',
