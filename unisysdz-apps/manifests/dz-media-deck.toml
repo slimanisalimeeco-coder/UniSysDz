@@ -1,0 +1,13 @@
+id = "dz-media-deck"
+name = "DzMediaDeck (Video & Audio Studio)"
+publisher = "UniSysDz Community"
+category = "Media"
+format = "Flatpak"
+version = "1.8.0"
+size_mb = 112
+license = "GPL-3.0-or-later"
+asset_file = "org.unisysdz.MediaDeck.flatpak"
+sha256 = "computed-by-ci-on-release"
+permissions = ["PipeWire Audio", "GPU VA-API", "Videos Folder (rw)"]
+description_en = "Hardware-accelerated media player, podcast queue, and quick video trimmer."
+description_ar = "مشغل وسائط مسرّع عتادياً مع إدارة البودكاست وقص الفيديو السريع."

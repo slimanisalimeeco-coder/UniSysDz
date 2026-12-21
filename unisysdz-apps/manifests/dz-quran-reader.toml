@@ -1,0 +1,13 @@
+id = "dz-quran-reader"
+name = "Al-Bayan Offline Reader (AR/EN)"
+publisher = "UniSysDz Open Culture"
+category = "Productivity"
+format = "AppImage"
+version = "1.5.0"
+size_mb = 64
+license = "GPL-3.0-or-later"
+asset_file = "Al-Bayan-Reader-1.5.0-x86_64.AppImage"
+sha256 = "computed-by-ci-on-release"
+permissions = ["FUSE3 Mount", "PipeWire Audio", "Local Bookmarks"]
+description_en = "Clean offline reader with full Arabic RTL typography, tafsir search, and audio recitation."
+description_ar = "قارئ ومصحف يعمل دون إنترنت بخط عربي واضح وبحث وتلاوة صوتية."

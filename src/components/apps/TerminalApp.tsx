@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { SoftwarePackage, VfsNode } from '../../types/os';
+import { RemoteRepoApp, SoftwarePackage, VfsNode } from '../../types/os';
 
 interface TerminalAppProps {
   vfs: VfsNode[];
   packages: SoftwarePackage[];
+  remoteApps?: RemoteRepoApp[];
+  onToggleRemoteInstall?: (appId: string) => void;
   lightweightMode: boolean;
   onCreateNode: (parentId: string, name: string, type: 'folder' | 'file') => void;
 }
@@ -17,6 +19,8 @@ interface TermLine {
 export const TerminalApp: React.FC<TerminalAppProps> = ({
   vfs,
   packages,
+  remoteApps = [],
+  onToggleRemoteInstall,
   lightweightMode,
   onCreateNode,
 }) => {
@@ -98,7 +102,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
               '  lsblk           Show USB Live, LUKS2 Persist & protected internal disks',
               '  lsmod / lspci   Inspect loaded GPU, Wi-Fi, Audio & USB kernel drivers',
               '  dzctl           Show active unisysdz-init native Rust services',
-              '  dzpkg           List native .dzpkg & all compatible Linux packages',
+              '  dzpkg           List installed & remote GitHub apps (repo/search/install)',
               '  dzbox           Show active Linux distro bridges (Debian/Fedora/Arch/SUSE/Alpine)',
               '  apt / dnf / pacman / zypper / apk / nix / snap',
               '                  Route distro package commands via UniSysDz compat bridge',
@@ -305,18 +309,100 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
         break;
 
       case 'dzpkg':
-      case 'flatpak':
+      case 'flatpak': {
+        const sub = args[0];
+        if (sub === 'repo') {
+          if (args[1] === 'sync') {
+            pushLines([
+              promptLine,
+              {
+                kind: 'output',
+                text: `Synced external GitHub library 'unisysdz-apps' (${remoteApps.length} optional apps indexed, 0 added to base OS).`,
+              },
+            ]);
+          } else {
+            pushLines([
+              promptLine,
+              {
+                kind: 'output',
+                text: [
+                  'REPO ID         TYPE      URL',
+                  'unisysdz-core   local     Base UniSysDz OS packages',
+                  'unisysdz-apps   github    https://raw.githubusercontent.com/slimanisalim/unisysdz-apps/main/catalog/index.json',
+                ].join('\n'),
+              },
+            ]);
+          }
+          break;
+        }
+        if (sub === 'search') {
+          const term = (args[1] || '').toLowerCase();
+          const hits = remoteApps.filter(
+            (a) =>
+              !term ||
+              a.id.toLowerCase().includes(term) ||
+              a.name.toLowerCase().includes(term) ||
+              a.format.toLowerCase().includes(term)
+          );
+          pushLines([
+            promptLine,
+            {
+              kind: 'output',
+              text:
+                hits.length === 0
+                  ? `No apps found in unisysdz-apps matching '${term}'.`
+                  : hits
+                      .map(
+                        (a) =>
+                          `${a.id.padEnd(18)} ${a.version.padEnd(8)} ${a.format.padEnd(24)} ${a.installed ? '[installed]' : '[github]'}`
+                      )
+                      .join('\n'),
+            },
+          ]);
+          break;
+        }
+        if (sub === 'install' && args[1] === '--from-github' && args[2]) {
+          const targetId = args[2];
+          const app = remoteApps.find((a) => a.id === targetId);
+          if (!app) {
+            pushLines([
+              promptLine,
+              { kind: 'error', text: `dzpkg: app '${targetId}' not found in unisysdz-apps GitHub catalog.` },
+            ]);
+          } else {
+            if (!app.installed && onToggleRemoteInstall) onToggleRemoteInstall(app.id);
+            pushLines([
+              promptLine,
+              {
+                kind: 'output',
+                text: [
+                  `Fetching manifest: unisysdz-apps/${app.manifestPath}`,
+                  `Package asset:     ${app.assetFile} (${app.sizeMb} MB · ${app.format})`,
+                  app.installed
+                    ? `${app.name} is already installed in /mnt/usb-persist.`
+                    : `Installed ${app.name} into /mnt/usb-persist (base OS untouched).`,
+                ].join('\n'),
+              },
+            ]);
+          }
+          break;
+        }
         pushLines([
           promptLine,
           {
             kind: 'output',
-            text: packages
-              .filter((p) => p.installed)
-              .map((p) => `${p.name.padEnd(40)} ${p.version.padEnd(10)} ${p.format}`)
-              .join('\n'),
+            text: [
+              ...packages
+                .filter((p) => p.installed)
+                .map((p) => `${p.name.padEnd(40)} ${p.version.padEnd(10)} ${p.format}`),
+              ...remoteApps
+                .filter((a) => a.installed)
+                .map((a) => `${a.name.padEnd(40)} ${a.version.padEnd(10)} ${a.format} [github]`),
+            ].join('\n'),
           },
         ]);
         break;
+      }
 
       case 'dzbox':
         pushLines([

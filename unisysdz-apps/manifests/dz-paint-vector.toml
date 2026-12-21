@@ -1,0 +1,13 @@
+id = "dz-paint-vector"
+name = "DzVector (SVG & UI Design Studio)"
+publisher = "UniSysDz Community"
+category = "Media"
+format = ".deb (Debian/Ubuntu)"
+version = "1.0.9"
+size_mb = 48
+license = "GPL-3.0-or-later"
+asset_file = "dz-vector_1.0.9_amd64.deb"
+sha256 = "computed-by-ci-on-release"
+permissions = ["Pictures Folder (rw)", "glibc-compat", "Wayland Display"]
+description_en = "Lightweight vector illustration and icon editor running smoothly through UniSysDz .deb compat."
+description_ar = "محرر رسوميات متجهية وأيقونات خفيف يعمل عبر طبقة توافق .deb."

@@ -115,6 +115,21 @@ sudo ./live-usb/build-iso.sh --arch amd64 --kernel 6.12-lts
 
 ---
 
+## Independent GitHub App Library (`unisysdz-apps`)
+
+Optional applications are kept inside the standalone **`unisysdz-apps/`** directory (designed to be pushed as its **own separate GitHub repository** — not baked into the base UniSysDz ISO):
+
+- **12 declarative TOML manifests** (`unisysdz-apps/manifests/*.toml`) spanning `.dzpkg`, `AppImage`, `Flatpak`, `.deb`, `.rpm`, `.pkg.tar.zst`, and `.apk`.
+- **Automated index generator**: `./unisysdz-apps/scripts/build-catalog.sh` rebuilds `unisysdz-apps/catalog/index.json`, plus a GitHub Actions workflow (`unisysdz-apps/.github/workflows/publish-app-repo.yml`).
+- **Install on demand onto UniSysDz**:
+  ```bash
+  dzpkg repo add unisysdz-apps https://raw.githubusercontent.com/<your-username>/unisysdz-apps/main/catalog/index.json
+  dzpkg repo sync
+  dzpkg install --from-github dz-notes
+  ```
+
+---
+
 ## Releases
 
 | Version | Codename | Status | Key Additions |

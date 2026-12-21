@@ -1,0 +1,13 @@
+id = "dz-podcast-fm"
+name = "DzCast (Radio & Podcasts)"
+publisher = "UniSysDz Community"
+category = "Media"
+format = ".rpm (Fedora/RHEL/SUSE)"
+version = "1.2.5"
+size_mb = 29
+license = "GPL-3.0-or-later"
+asset_file = "dz-cast-1.2.5.x86_64.rpm"
+sha256 = "computed-by-ci-on-release"
+permissions = ["Network Socket", "PipeWire Audio", "dzbox-fedora"]
+description_en = "Desktop podcast client and live radio directory compatible with Fedora/openSUSE RPM runtime."
+description_ar = "تطبيق بودكاست وراديو مباشر متوافق مع بيئة حزم RPM."

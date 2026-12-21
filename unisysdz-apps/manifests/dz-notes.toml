@@ -1,0 +1,13 @@
+id = "dz-notes"
+name = "DzNotes (Markdown & Offline Wiki)"
+publisher = "UniSysDz Community"
+category = "Productivity"
+format = "Native (.dzpkg)"
+version = "1.4.2"
+size_mb = 18
+license = "MIT"
+asset_file = "dz-notes-1.4.2-x86_64.dzpkg"
+sha256 = "computed-by-ci-on-release"
+permissions = ["User Documents (rw)", "Local SQLite Index"]
+description_en = "Lightweight Rust-native Markdown notebook, backlinks, and encrypted local notes vault."
+description_ar = "تطبيق ملاحظات سريع بلغة Rust يدعم Markdown والربط المحلي دون إنترنت."

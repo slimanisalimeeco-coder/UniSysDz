@@ -1,0 +1,13 @@
+id = "dz-remote-ssh"
+name = "DzTermSSH (SFTP & Server Manager)"
+publisher = "UniSysDz Community"
+category = "Development"
+format = ".apk (Alpine)"
+version = "1.6.0"
+size_mb = 11
+license = "MIT"
+asset_file = "dz-termssh-1.6.0.apk"
+sha256 = "computed-by-ci-on-release"
+permissions = ["Network Socket", "Native musl ABI", "SSH Agent"]
+description_en = "Ultra-light SSH, SFTP, and tunnel manager built on Alpine musl for zero-overhead speed."
+description_ar = "مدير اتصالات SSH وSFTP فائق الخفة مبني على musl لأقصى سرعة."

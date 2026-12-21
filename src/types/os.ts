@@ -100,6 +100,24 @@ export interface LinuxDistroCompat {
   notesAr: string;
 }
 
+export interface RemoteRepoApp {
+  id: string;
+  name: string;
+  publisher: string;
+  category: SoftwarePackage['category'];
+  format: PackageFormat;
+  version: string;
+  sizeMb: number;
+  license: string;
+  assetFile: string;
+  manifestPath: string;
+  sha256: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  permissions: string[];
+  installed: boolean;
+}
+
 export interface HardwareDriver {
   id: string;
   deviceName: string;

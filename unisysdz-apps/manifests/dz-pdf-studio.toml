@@ -1,0 +1,13 @@
+id = "dz-pdf-studio"
+name = "DzPDF Studio (Annotate & Sign)"
+publisher = "UniSysDz Community"
+category = "Productivity"
+format = "AppImage"
+version = "2.1.0"
+size_mb = 58
+license = "Apache-2.0"
+asset_file = "DzPDF-Studio-2.1.0-x86_64.AppImage"
+sha256 = "computed-by-ci-on-release"
+permissions = ["FUSE3 Mount", "User Documents (rw)", "Printer Spooler"]
+description_en = "Portable PDF editor for merging, splitting, annotating, and signing documents offline."
+description_ar = "محرر PDF محمول للدمج والتقسيم والتعليق والتوقيع دون الحاجة للاتصال."

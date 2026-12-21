@@ -11,11 +11,16 @@ import {
   INITIAL_VFS,
   WALLPAPERS,
 } from './data/osDefaults';
+import {
+  APPS_CATALOG_JSON_TEXT,
+  INITIAL_GITHUB_REPO_APPS,
+} from './data/githubAppsLibrary';
 import { REPO_FILES } from './data/rustlinuxRepo';
 import {
   ArchitectureDecision,
   HardwareDriver,
   Language,
+  RemoteRepoApp,
   SoftwarePackage,
   SystemNotification,
   SystemProcess,
@@ -32,6 +37,7 @@ export default function App() {
   const [vfs, setVfs] = useState<VfsNode[]>(INITIAL_VFS);
   const [drivers, setDrivers] = useState<HardwareDriver[]>(INITIAL_DRIVERS);
   const [packages, setPackages] = useState<SoftwarePackage[]>(INITIAL_PACKAGES);
+  const [remoteApps, setRemoteApps] = useState<RemoteRepoApp[]>(INITIAL_GITHUB_REPO_APPS);
   const [processes, setProcesses] = useState<SystemProcess[]>(INITIAL_PROCESSES);
   const [notifications, setNotifications] = useState<SystemNotification[]>(INITIAL_NOTIFICATIONS);
 
@@ -117,6 +123,83 @@ export default function App() {
         return { ...pkg, installed: nextInstalled };
       })
     );
+  };
+
+  const handleToggleRemoteInstall = (appId: string) => {
+    setRemoteApps((prev) =>
+      prev.map((app) => {
+        if (app.id !== appId) return app;
+        const nextInstalled = !app.installed;
+        setNotifications((nPrev) => [
+          {
+            id: `notif-gh-${Date.now()}`,
+            titleEn: nextInstalled
+              ? `Installed ${app.name} from GitHub`
+              : `Removed ${app.name}`,
+            titleAr: nextInstalled
+              ? `تم تثبيت ${app.name} من مكتبة GitHub`
+              : `تمت إزالة ${app.name}`,
+            bodyEn: nextInstalled
+              ? `Fetched from external unisysdz-apps (${app.format}) into persistent storage — base OS untouched.`
+              : 'Removed cleanly from /mnt/usb-persist without affecting UniSysDz base files.',
+            bodyAr: nextInstalled
+              ? `تم الجلب من مستودع unisysdz-apps الخارجي (${app.format}) دون تضخيم النظام الأساسي.`
+              : 'تمت الإزالة من مساحة التخزين الدائمة دون المساس بملفات النظام الأساسي.',
+            timestamp: new Date().toTimeString().slice(0, 5),
+            read: false,
+          },
+          ...nPrev,
+        ]);
+        return { ...app, installed: nextInstalled };
+      })
+    );
+  };
+
+  const handleDownloadAppsRepoKit = () => {
+    const manifests = remoteApps
+      .map(
+        (app) => `cat << 'TOML_EOF' > "${app.manifestPath}"
+id = "${app.id}"
+name = "${app.name}"
+publisher = "${app.publisher}"
+category = "${app.category}"
+format = "${app.format}"
+version = "${app.version}"
+size_mb = ${app.sizeMb}
+license = "${app.license}"
+asset_file = "${app.assetFile}"
+sha256 = "${app.sha256}"
+permissions = ${JSON.stringify(app.permissions)}
+description_en = "${app.descriptionEn}"
+description_ar = "${app.descriptionAr}"
+TOML_EOF`
+      )
+      .join('\n\n');
+
+    const script = `#!/usr/bin/env bash
+# Standalone UniSysDz External GitHub App Library initializer (unisysdz-apps)
+# Keep this repository separate from the UniSysDz OS repository.
+set -euo pipefail
+
+mkdir -p unisysdz-apps/{catalog,manifests,scripts,.github/workflows}
+cd unisysdz-apps
+
+cat << 'CATALOG_EOF' > "catalog/index.json"
+${APPS_CATALOG_JSON_TEXT}
+CATALOG_EOF
+
+${manifests}
+
+echo "Standalone unisysdz-apps repository created in $(pwd)"
+echo "Push to GitHub: git init -b main && git add . && git commit -m 'feat: init unisysdz-apps' && git remote add origin https://github.com/<you>/unisysdz-apps.git && git push -u origin main"
+`;
+    const blob = new Blob([script], { type: 'text/x-shellscript;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'init-unisysdz-apps-repo.sh';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const handleKillProcess = (pid: number) => {
@@ -288,6 +371,9 @@ echo "Next step: cargo check --workspace && sudo ./live-usb/build-iso.sh"
             onToggleDriver={handleToggleDriver}
             packages={packages}
             onToggleInstall={handleToggleInstall}
+            remoteApps={remoteApps}
+            onToggleRemoteInstall={handleToggleRemoteInstall}
+            onDownloadAppsRepoKit={handleDownloadAppsRepoKit}
             processes={processes}
             onKillProcess={handleKillProcess}
             notifications={notifications}

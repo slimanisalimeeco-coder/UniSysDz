@@ -1,0 +1,43 @@
+name: Publish UniSysDz App Library Catalog
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'manifests/**'
+      - 'scripts/build-catalog.sh'
+  pull_request:
+    paths:
+      - 'manifests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout unisysdz-apps repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate manifests & rebuild catalog/index.json
+        run: |
+          chmod +x scripts/build-catalog.sh
+          ./scripts/build-catalog.sh
+
+      - name: Commit updated catalog index on main
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet catalog/index.json; then
+            git add catalog/index.json
+            git commit -m "chore(catalog): regenerate index.json [skip ci]"
+            git push
+          fi

@@ -36,6 +36,7 @@ import {
   HardwareDriver,
   Language,
   OSWindow,
+  RemoteRepoApp,
   SnapZone,
   SoftwarePackage,
   SystemNotification,
@@ -74,6 +75,9 @@ interface DesktopEnvironmentProps {
   onToggleDriver: (driverId: string) => void;
   packages: SoftwarePackage[];
   onToggleInstall: (pkgId: string) => void;
+  remoteApps: RemoteRepoApp[];
+  onToggleRemoteInstall: (appId: string) => void;
+  onDownloadAppsRepoKit: () => void;
   processes: SystemProcess[];
   onKillProcess: (pid: number) => void;
   notifications: SystemNotification[];
@@ -132,6 +136,9 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
   onToggleDriver,
   packages,
   onToggleInstall,
+  remoteApps,
+  onToggleRemoteInstall,
+  onDownloadAppsRepoKit,
   processes,
   onKillProcess,
   notifications,
@@ -414,6 +421,8 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
           <TerminalApp
             vfs={vfs}
             packages={packages}
+            remoteApps={remoteApps}
+            onToggleRemoteInstall={onToggleRemoteInstall}
             lightweightMode={lightweightMode}
             onCreateNode={onCreateNode}
           />
@@ -445,6 +454,9 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
             lang={lang}
             packages={packages}
             onToggleInstall={onToggleInstall}
+            remoteApps={remoteApps}
+            onToggleRemoteInstall={onToggleRemoteInstall}
+            onDownloadAppsRepoKit={onDownloadAppsRepoKit}
           />
         );
       case 'wine-compat':

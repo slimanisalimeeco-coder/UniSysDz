@@ -1,0 +1,13 @@
+id = "dz-chess-engine"
+name = "DzChess (Offline Board & Puzzles)"
+publisher = "UniSysDz Open Games"
+category = "Utilities"
+format = ".pkg.tar.zst (Arch)"
+version = "1.1.0"
+size_mb = 26
+license = "GPL-3.0-or-later"
+asset_file = "dz-chess-1.1.0-x86_64.pkg.tar.zst"
+sha256 = "computed-by-ci-on-release"
+permissions = ["Offline Only", "dzbox-arch"]
+description_en = "Clean desktop chess game with tactical puzzles and local Stockfish analysis engine."
+description_ar = "لعبة شطرنج محلية مع ألغاز تكتيكية ومحرك تحليل Stockfish دون إنترنت."

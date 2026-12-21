@@ -1,0 +1,13 @@
+id = "dz-science-calc"
+name = "DzMathLab (Scientific & Matrix CAS)"
+publisher = "UniSysDz Education"
+category = "Utilities"
+format = "Native (.dzpkg)"
+version = "2.0.4"
+size_mb = 22
+license = "BSD-3-Clause"
+asset_file = "dz-science-calc-2.0.4-x86_64.dzpkg"
+sha256 = "computed-by-ci-on-release"
+permissions = ["Offline Only", "Plot Export (PNG/SVG)"]
+description_en = "Graphing calculator, symbolic algebra, statistics, and unit converter for students & engineers."
+description_ar = "آلة حاسبة علمية وبيانية وجبر رمزي وتحويل وحدات للطلاب والمهندسين."

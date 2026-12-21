@@ -1,0 +1,13 @@
+id = "dz-devbox"
+name = "DzDevBox (Multi-Distro Dev Studio)"
+publisher = "UniSysDz Community"
+category = "Development"
+format = "Native (.dzpkg)"
+version = "1.2.0"
+size_mb = 42
+license = "GPL-3.0-or-later"
+asset_file = "dz-devbox-1.2.0-x86_64.dzpkg"
+sha256 = "computed-by-ci-on-release"
+permissions = ["Rootless Podman", "Workspace Files (rw)", "Terminal PTY"]
+description_en = "One-click isolated dev containers pre-wired for Rust, Python, Node.js, Go, and C/C++."
+description_ar = "حاويات تطوير معزولة جاهزة للغات Rust وPython وNode.js وGo وC/C++."
