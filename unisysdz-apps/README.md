@@ -15,7 +15,17 @@ unisysdz-apps/
 ├── README.md                              # Documentation & submission guide
 ├── catalog/
 │   └── index.json                         # Machine-readable remote catalog index
+├── apps/
+│   └── dz-fox/                            # Mozilla-inspired privacy-first browser in Rust
+│       ├── Cargo.toml
+│       ├── README.md
+│       └── src/
+│           ├── main.rs
+│           ├── engine.rs
+│           ├── tabs.rs
+│           └── bookmarks.rs
 ├── manifests/                             # Declarative TOML manifests (one per app)
+│   ├── dz-fox.toml
 │   ├── dz-notes.toml
 │   ├── dz-pdf-studio.toml
 │   ├── dz-devbox.toml

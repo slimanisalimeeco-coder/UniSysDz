@@ -1,0 +1,29 @@
+[package]
+name = "dz-fox"
+version = "0.9.0"
+edition = "2021"
+authors = ["Slimani Salim <slimanisalim@unisysdz.org>"]
+description = "Mozilla-inspired privacy-first web browser built in pure Rust for UniSysDz"
+license = "MPL-2.0"
+
+[[bin]]
+name = "dz-fox"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "brotli", "deflate"] }
+scraper = "0.22"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokio = { version = "1.43", features = ["rt-multi-thread", "macros", "sync", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

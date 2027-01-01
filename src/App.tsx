@@ -37,9 +37,26 @@ export default function App() {
   const [vfs, setVfs] = useState<VfsNode[]>(INITIAL_VFS);
   const [drivers, setDrivers] = useState<HardwareDriver[]>(INITIAL_DRIVERS);
   const [packages, setPackages] = useState<SoftwarePackage[]>(INITIAL_PACKAGES);
-  const [remoteApps, setRemoteApps] = useState<RemoteRepoApp[]>(INITIAL_GITHUB_REPO_APPS);
+  // Temporary preview install: mount all 12 external unisysdz-apps into /mnt/usb-persist
+  // so the user can test them inside the OS (source catalog stays installed: false).
+  const [remoteApps, setRemoteApps] = useState<RemoteRepoApp[]>(() =>
+    INITIAL_GITHUB_REPO_APPS.map((app) => ({ ...app, installed: true }))
+  );
   const [processes, setProcesses] = useState<SystemProcess[]>(INITIAL_PROCESSES);
-  const [notifications, setNotifications] = useState<SystemNotification[]>(INITIAL_NOTIFICATIONS);
+  const [notifications, setNotifications] = useState<SystemNotification[]>([
+    {
+      id: 'notif-temp-gh-install',
+      titleEn: `${INITIAL_GITHUB_REPO_APPS.length} GitHub Apps Temporarily Installed`,
+      titleAr: `تم تثبيت ${INITIAL_GITHUB_REPO_APPS.length} تطبيقاً من GitHub مؤقتاً`,
+      bodyEn:
+        'External apps from unisysdz-apps (including DzFox browser and DzOffice Rust suite) are mounted in /mnt/usb-persist for preview. Open them from the Desktop or Start Menu.',
+      bodyAr:
+        'تم تثبيت تطبيقات مكتبة unisysdz-apps الخارجية (بما فيها متصفح DzFox وحزمة DzOffice المبنية بلغة Rust) مؤقتاً للمعاينة من سطح المكتب أو قائمة ابدأ.',
+      timestamp: new Date().toTimeString().slice(0, 5),
+      read: false,
+    },
+    ...INITIAL_NOTIFICATIONS,
+  ]);
 
   const [decision, setDecision] = useState<ArchitectureDecision>({
     desktopType: 'smithay-rust',
@@ -153,6 +170,38 @@ export default function App() {
         return { ...app, installed: nextInstalled };
       })
     );
+  };
+
+  const handleInstallAllRemoteApps = () => {
+    setRemoteApps((prev) => prev.map((app) => ({ ...app, installed: true })));
+    setNotifications((nPrev) => [
+      {
+        id: `notif-gh-all-on-${Date.now()}`,
+        titleEn: `Installed All ${remoteApps.length} GitHub Apps`,
+        titleAr: `تم تثبيت جميع تطبيقات GitHub (${remoteApps.length})`,
+        bodyEn: 'Mounted temporarily into /mnt/usb-persist. Base UniSysDz OS remains unmodified.',
+        bodyAr: 'تم التثبيت المؤقت في طبقة التخزين الدائمة دون تعديل النظام الأساسي.',
+        timestamp: new Date().toTimeString().slice(0, 5),
+        read: false,
+      },
+      ...nPrev,
+    ]);
+  };
+
+  const handleUninstallAllRemoteApps = () => {
+    setRemoteApps((prev) => prev.map((app) => ({ ...app, installed: false })));
+    setNotifications((nPrev) => [
+      {
+        id: `notif-gh-all-off-${Date.now()}`,
+        titleEn: 'Removed Temporary GitHub Apps',
+        titleAr: 'تمت إزالة تطبيقات GitHub المؤقتة',
+        bodyEn: 'Returned to the clean minimal UniSysDz base OS image.',
+        bodyAr: 'تمت العودة إلى النظام الأساسي النظيف دون أي تطبيقات خارجية.',
+        timestamp: new Date().toTimeString().slice(0, 5),
+        read: false,
+      },
+      ...nPrev,
+    ]);
   };
 
   const handleDownloadAppsRepoKit = () => {
@@ -373,6 +422,8 @@ echo "Next step: cargo check --workspace && sudo ./live-usb/build-iso.sh"
             onToggleInstall={handleToggleInstall}
             remoteApps={remoteApps}
             onToggleRemoteInstall={handleToggleRemoteInstall}
+            onInstallAllRemote={handleInstallAllRemoteApps}
+            onUninstallAllRemote={handleUninstallAllRemoteApps}
             onDownloadAppsRepoKit={handleDownloadAppsRepoKit}
             processes={processes}
             onKillProcess={handleKillProcess}

@@ -6,7 +6,9 @@ import {
   Bluetooth,
   Calculator,
   Cpu,
+  FileSpreadsheet,
   FileText,
+  Flame,
   Folder,
   Globe,
   HardDrive,
@@ -17,6 +19,7 @@ import {
   Maximize2,
   Minimize2,
   Moon,
+  Package,
   Power,
   RotateCcw,
   Search,
@@ -49,6 +52,7 @@ import { CalculatorApp } from '../apps/CalculatorApp';
 import { DriversManagerApp } from '../apps/DriversManagerApp';
 import { FileManagerApp } from '../apps/FileManagerApp';
 import { MediaViewerApp } from '../apps/MediaViewerApp';
+import { RemoteAppViewer } from '../apps/RemoteAppViewer';
 import { SettingsApp } from '../apps/SettingsApp';
 import { SoftwareCenterApp } from '../apps/SoftwareCenterApp';
 import { SystemMonitorApp } from '../apps/SystemMonitorApp';
@@ -77,6 +81,8 @@ interface DesktopEnvironmentProps {
   onToggleInstall: (pkgId: string) => void;
   remoteApps: RemoteRepoApp[];
   onToggleRemoteInstall: (appId: string) => void;
+  onInstallAllRemote: () => void;
+  onUninstallAllRemote: () => void;
   onDownloadAppsRepoKit: () => void;
   processes: SystemProcess[];
   onKillProcess: (pid: number) => void;
@@ -138,6 +144,8 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
   onToggleInstall,
   remoteApps,
   onToggleRemoteInstall,
+  onInstallAllRemote,
+  onUninstallAllRemote,
   onDownloadAppsRepoKit,
   processes,
   onKillProcess,
@@ -233,7 +241,75 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
     );
   };
 
+  const launchRemoteApp = (remoteAppId: string) => {
+    setStartOpen(false);
+    setQuickSettingsOpen(false);
+    setNotifOpen(false);
+
+    const rApp = remoteApps.find((a) => a.id === remoteAppId);
+    if (!rApp || !rApp.installed) return;
+
+    const existing = windows.find(
+      (w) =>
+        w.appId === 'remote-app' &&
+        w.payload?.remoteAppId === remoteAppId &&
+        w.desktopIndex === activeDesktop
+    );
+    if (existing) {
+      focusWindow(existing.id);
+      return;
+    }
+
+    const offset = (windows.length % 5) * 28;
+    const nextZ = topZ + 1;
+    setTopZ(nextZ);
+    const isFox = remoteAppId === 'dz-fox';
+    const isOffice = remoteAppId === 'dz-office';
+    const newWin: OSWindow = {
+      id: `win-remote-${remoteAppId}-${Date.now()}`,
+      appId: 'remote-app',
+      title: rApp.name,
+      x: isOffice ? 36 : isFox ? 72 : 120 + offset,
+      y: isOffice ? 18 : isFox ? 28 : 44 + offset,
+      width: isOffice ? 980 : isFox ? 860 : 640,
+      height: isOffice ? 590 : isFox ? 540 : 440,
+      minimized: false,
+      snap: 'none',
+      zIndex: nextZ,
+      desktopIndex: activeDesktop,
+      payload: { remoteAppId },
+    };
+    setWindows((prev) => [...prev, newWin]);
+  };
+
+  const getWindowMeta = (win: OSWindow) => {
+    if (win.appId === 'remote-app' && win.payload?.remoteAppId) {
+      const rApp = remoteApps.find((a) => a.id === win.payload?.remoteAppId);
+      return {
+        title: rApp ? rApp.name : win.title,
+        icon:
+          win.payload.remoteAppId === 'dz-fox'
+            ? Flame
+            : win.payload.remoteAppId === 'dz-office'
+            ? FileSpreadsheet
+            : Package,
+        isRemote: true,
+      };
+    }
+    const meta = APPS.find((a) => a.id === win.appId)!;
+    return {
+      title: lang === 'ar' ? meta.titleAr : meta.titleEn,
+      icon: meta.icon,
+      isRemote: false,
+    };
+  };
+
   const launchApp = (appId: AppId, payload?: OSWindow['payload']) => {
+    if (appId === 'remote-app' && payload?.remoteAppId) {
+      launchRemoteApp(payload.remoteAppId);
+      return;
+    }
+
     setStartOpen(false);
     setQuickSettingsOpen(false);
     setNotifOpen(false);
@@ -320,18 +396,29 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
   const visibleWindows = windows.filter((w) => w.desktopIndex === activeDesktop && !w.minimized);
   const taskbarWindows = windows.filter((w) => w.desktopIndex === activeDesktop);
 
+  const installedRemoteApps = useMemo(
+    () => remoteApps.filter((a) => a.installed),
+    [remoteApps]
+  );
+
   const searchResults = useMemo(() => {
     const q = startSearch.trim().toLowerCase();
-    if (!q) return { apps: APPS, files: [] as VfsNode[] };
+    if (!q) return { apps: APPS, remote: installedRemoteApps, files: [] as VfsNode[] };
     return {
       apps: APPS.filter(
         (a) => a.titleEn.toLowerCase().includes(q) || a.titleAr.toLowerCase().includes(q)
+      ),
+      remote: installedRemoteApps.filter(
+        (a) =>
+          a.name.toLowerCase().includes(q) ||
+          a.id.toLowerCase().includes(q) ||
+          a.category.toLowerCase().includes(q)
       ),
       files: vfs.filter(
         (n) => !n.inTrash && n.type === 'file' && n.name.toLowerCase().includes(q)
       ),
     };
-  }, [startSearch, vfs]);
+  }, [startSearch, vfs, installedRemoteApps]);
 
   const desktopIcons: {
     id: string;
@@ -396,6 +483,32 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
       icon: LayoutGrid,
       action: onOpenArchitect,
     },
+    ...installedRemoteApps
+      .filter((a) =>
+        ['dz-fox', 'dz-office', 'dz-notes', 'dz-devbox', 'dz-netguard', 'dz-quran-reader'].includes(a.id)
+      )
+      .map((a) => ({
+        id: `di-remote-${a.id}`,
+        labelEn:
+          a.id === 'dz-fox'
+            ? 'DzFox (Rust)'
+            : a.id === 'dz-office'
+            ? 'DzOffice (Rust)'
+            : a.name,
+        labelAr:
+          a.id === 'dz-fox'
+            ? 'DzFox (Rust)'
+            : a.id === 'dz-office'
+            ? 'DzOffice (Rust)'
+            : a.name,
+        icon:
+          a.id === 'dz-fox'
+            ? Flame
+            : a.id === 'dz-office'
+            ? FileSpreadsheet
+            : Package,
+        action: () => launchRemoteApp(a.id),
+      })),
   ];
 
   const timeFormatted = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -456,6 +569,12 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
             onToggleInstall={onToggleInstall}
             remoteApps={remoteApps}
             onToggleRemoteInstall={onToggleRemoteInstall}
+            onInstallAllRemote={onInstallAllRemote}
+            onUninstallAllRemote={() => {
+              onUninstallAllRemote();
+              setWindows((prev) => prev.filter((w) => w.appId !== 'remote-app'));
+            }}
+            onLaunchRemoteApp={launchRemoteApp}
             onDownloadAppsRepoKit={onDownloadAppsRepoKit}
           />
         );
@@ -513,6 +632,20 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
         );
       case 'calculator':
         return <CalculatorApp />;
+      case 'remote-app': {
+        const rApp = remoteApps.find((a) => a.id === win.payload?.remoteAppId);
+        if (!rApp) return null;
+        return (
+          <RemoteAppViewer
+            lang={lang}
+            app={rApp}
+            onUninstall={(appId) => {
+              onToggleRemoteInstall(appId);
+              closeWindow(win.id);
+            }}
+          />
+        );
+      }
     }
   };
 
@@ -612,7 +745,7 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
 
       {/* Open Windows */}
       {visibleWindows.map((win) => {
-        const meta = APPS.find((a) => a.id === win.appId)!;
+        const meta = getWindowMeta(win);
         const Icon = meta.icon;
         return (
           <div
@@ -645,9 +778,15 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
               className="flex items-center justify-between px-3 py-2 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 cursor-grab active:cursor-grabbing"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <Icon className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500 shrink-0" />
+                <Icon
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    meta.isRemote
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : 'text-amber-600 dark:text-amber-500'
+                  }`}
+                />
                 <span className="text-xs font-medium text-slate-800 dark:text-slate-100 truncate">
-                  {lang === 'ar' ? meta.titleAr : meta.titleEn}
+                  {meta.title}
                 </span>
               </div>
 
@@ -739,7 +878,7 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
       {startOpen && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="absolute bottom-14 left-1/2 -translate-x-1/2 z-50 w-[520px] max-w-[calc(100vw-24px)] rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4 text-slate-900 dark:text-slate-100"
+          className="absolute bottom-14 left-1/2 -translate-x-1/2 z-50 w-[520px] max-w-[calc(100vw-24px)] max-h-[calc(100%-76px)] overflow-y-auto rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4 text-slate-900 dark:text-slate-100"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
             <UniSysDzLogo size={36} showText showSlogan showCredit lang={lang} />
@@ -783,6 +922,41 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
               })}
             </div>
           </div>
+
+          {searchResults.remote.length > 0 && (
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+                <span>
+                  {lang === 'ar'
+                    ? 'تطبيقات مكتبة GitHub (مثبتة مؤقتاً)'
+                    : 'GitHub App Library (Temporary Install)'}
+                </span>
+                <span className="font-mono tabular-nums font-normal">
+                  {searchResults.remote.length}/{remoteApps.length}
+                </span>
+              </div>
+              <div className="grid grid-cols-4 gap-1.5 max-h-36 overflow-y-auto">
+                {searchResults.remote.map((rApp) => (
+                  <button
+                    key={rApp.id}
+                    onClick={() => launchRemoteApp(rApp.id)}
+                    className="flex flex-col items-center gap-1 p-2 rounded-lg hover:bg-emerald-500/10 transition-colors text-center"
+                  >
+                    {rApp.id === 'dz-fox' ? (
+                      <Flame className="w-4 h-4 text-orange-500" />
+                    ) : rApp.id === 'dz-office' ? (
+                      <FileSpreadsheet className="w-4 h-4 text-blue-600 dark:text-sky-400" />
+                    ) : (
+                      <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    )}
+                    <span className="text-[11px] font-medium truncate w-full">
+                      {rApp.name}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div>
             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
@@ -1102,6 +1276,35 @@ export const DesktopEnvironment: React.FC<DesktopEnvironmentProps> = ({
               </button>
             );
           })}
+
+          {taskbarWindows
+            .filter((w) => w.appId === 'remote-app')
+            .map((win) => {
+              const meta = getWindowMeta(win);
+              const isFocused = !win.minimized;
+              return (
+                <button
+                  key={win.id}
+                  onClick={() => {
+                    if (win.minimized) focusWindow(win.id);
+                    else minimizeWindow(win.id);
+                  }}
+                  title={meta.title}
+                  className={`relative p-2 rounded-lg transition-colors ${
+                    isFocused
+                      ? 'bg-slate-200/90 dark:bg-slate-800'
+                      : 'hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
+                  }`}
+                >
+                  <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span
+                    className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 h-0.5 rounded-full transition-all ${
+                      isFocused ? 'w-3.5 bg-emerald-500' : 'w-1.5 bg-slate-400'
+                    }`}
+                  />
+                </button>
+              );
+            })}
         </div>
 
         {/* Right: System Tray */}

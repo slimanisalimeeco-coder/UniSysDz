@@ -1,0 +1,13 @@
+id = "dz-fox"
+name = "DzFox Browser (Rust)"
+publisher = "UniSysDz Community"
+category = "Productivity"
+format = "Native (.dzpkg)"
+version = "0.9.0"
+size_mb = 42
+license = "MPL-2.0"
+asset_file = "dz-fox-0.9.0-x86_64.dzpkg"
+sha256 = "computed-by-ci-on-release"
+permissions = ["Network (rustls TLS)", "Isolated Tab Sandbox", "User Downloads (rw)", "Zero Telemetry"]
+description_en = "Mozilla-inspired privacy-first web browser built in pure Rust with Enhanced Tracking Protection, Reader Mode, Private Tabs, and bookmarks. Source lives in apps/dz-fox/."
+description_ar = "متصفح ويب مستوحى من موزيلا مبني بلغة Rust مع حماية متقدمة من التتبع ووضع القراءة والتبويبات الخاصة والإشارات المرجعية."

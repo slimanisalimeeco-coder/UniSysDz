@@ -14,7 +14,8 @@ export type AppId =
   | 'media-viewer'
   | 'archive-pdf'
   | 'text-editor'
-  | 'calculator';
+  | 'calculator'
+  | 'remote-app';
 
 export type SnapZone =
   | 'none'
@@ -42,6 +43,7 @@ export interface OSWindow {
     fileId?: string;
     initialPath?: string;
     initialUrl?: string;
+    remoteAppId?: string;
   };
 }
 

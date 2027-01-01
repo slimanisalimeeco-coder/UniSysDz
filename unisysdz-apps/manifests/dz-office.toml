@@ -1,0 +1,13 @@
+id = "dz-office"
+name = "DzOffice Suite (Rust)"
+publisher = "UniSysDz Community"
+category = "Productivity"
+format = "Native (.dzpkg)"
+version = "0.9.0"
+size_mb = 58
+license = "MPL-2.0"
+asset_file = "dz-office-0.9.0-x86_64.dzpkg"
+sha256 = "computed-by-ci-on-release"
+permissions = ["User Documents (rw)", "Local Export (.docx/.xlsx/.pptx/.csv)", "Offline First", "Zero Telemetry"]
+description_en = "Microsoft Office–inspired productivity suite written in pure Rust with DzWriter (Word), DzSheets (Excel with live formulas), and DzSlides (PowerPoint presenter). Source lives in apps/dz-office/."
+description_ar = "حزمة مكتبية مستوحاة من مايكروسوفت أوفيس مبنية بلغة Rust تضم محرر المستندات (Writer) والجداول الحسابية بالصيغ (Sheets) والعروض التقديمية (Slides)."

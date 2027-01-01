@@ -2,8 +2,8 @@
   "schema_version": 1,
   "repository": "unisysdz-apps",
   "bundled_in_base_os": false,
-  "updated_at": "2026-12-21T19:22:14.799800+00:00",
-  "app_count": 12,
+  "updated_at": "2026-12-21T20:31:01.348433+00:00",
+  "app_count": 14,
   "apps": [
     {
       "id": "dz-archive-pro",
@@ -63,6 +63,27 @@
       "manifest_path": "manifests/dz-devbox.toml"
     },
     {
+      "id": "dz-fox",
+      "name": "DzFox Browser (Rust)",
+      "publisher": "UniSysDz Community",
+      "category": "Productivity",
+      "format": "Native (.dzpkg)",
+      "version": "0.9.0",
+      "size_mb": 42,
+      "license": "MPL-2.0",
+      "asset_file": "dz-fox-0.9.0-x86_64.dzpkg",
+      "sha256": "computed-by-ci-on-release",
+      "permissions": [
+        "Network (rustls TLS)",
+        "Isolated Tab Sandbox",
+        "User Downloads (rw)",
+        "Zero Telemetry"
+      ],
+      "description_en": "Mozilla-inspired privacy-first web browser built in pure Rust with Enhanced Tracking Protection, Reader Mode, Private Tabs, and bookmarks. Source lives in apps/dz-fox/.",
+      "description_ar": "متصفح ويب مستوحى من موزيلا مبني بلغة Rust مع حماية متقدمة من التتبع ووضع القراءة والتبويبات الخاصة والإشارات المرجعية.",
+      "manifest_path": "manifests/dz-fox.toml"
+    },
+    {
       "id": "dz-media-deck",
       "name": "DzMediaDeck (Video & Audio Studio)",
       "publisher": "UniSysDz Community",
@@ -119,6 +140,27 @@
       "description_en": "Lightweight Rust-native Markdown notebook, backlinks, and encrypted local notes vault.",
       "description_ar": "تطبيق ملاحظات سريع بلغة Rust يدعم Markdown والربط المحلي دون إنترنت.",
       "manifest_path": "manifests/dz-notes.toml"
+    },
+    {
+      "id": "dz-office",
+      "name": "DzOffice Suite (Rust)",
+      "publisher": "UniSysDz Community",
+      "category": "Productivity",
+      "format": "Native (.dzpkg)",
+      "version": "0.9.0",
+      "size_mb": 58,
+      "license": "MPL-2.0",
+      "asset_file": "dz-office-0.9.0-x86_64.dzpkg",
+      "sha256": "computed-by-ci-on-release",
+      "permissions": [
+        "User Documents (rw)",
+        "Local Export (.docx/.xlsx/.pptx/.csv)",
+        "Offline First",
+        "Zero Telemetry"
+      ],
+      "description_en": "Microsoft Office–inspired productivity suite written in pure Rust with DzWriter (Word), DzSheets (Excel with live formulas), and DzSlides (PowerPoint presenter). Source lives in apps/dz-office/.",
+      "description_ar": "حزمة مكتبية مستوحاة من مايكروسوفت أوفيس مبنية بلغة Rust تضم محرر المستندات (Writer) والجداول الحسابية بالصيغ (Sheets) والعروض التقديمية (Slides).",
+      "manifest_path": "manifests/dz-office.toml"
     },
     {
       "id": "dz-paint-vector",
